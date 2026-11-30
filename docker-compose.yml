@@ -268,7 +268,7 @@ services:
     container_name: employees
     build:
       context: ./backend/employees
-      dockerfile: Dockerfile
+      dockerfile: ../../infrastructure/dev.local/services/employees/Dockerfile
     image: constrsw/employees
     environment:
       - PORT=${EMPLOYEES_INTERNAL_API_PORT}
@@ -338,7 +338,7 @@ services:
     container_name: courses
     build:
       context: ./backend/courses
-      dockerfile: Dockerfile
+      dockerfile: ../../infrastructure/dev.local/services/courses/Dockerfile
     image: constrsw/courses
     environment:
       - SERVER_PORT=${COURSES_INTERNAL_API_PORT}
@@ -525,7 +525,7 @@ services:
     container_name: rooms
     build:
       context: ./backend/rooms
-      dockerfile: Dockerfile
+      dockerfile: ../../infrastructure/dev.local/services/rooms/Dockerfile
     image: constrsw/rooms
     environment:
       - ROOMS_INTERNAL_API_PORT=${ROOMS_INTERNAL_API_PORT}
@@ -637,6 +637,8 @@ services:
       - constrsw
     depends_on:
       oauth:
+        condition: service_healthy
+      lessons:
         condition: service_healthy
       classes:
         condition: service_healthy
