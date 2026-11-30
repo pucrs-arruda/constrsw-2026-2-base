@@ -41,8 +41,8 @@ IDs estáveis `CAP-1`…`CAP-6`. Em épicos/stories cite **`FE-CAP-N`** (= o mes
   - **success:** UX-HOME + shell em todas as rotas autenticadas; `GET /api/v1/identidade/me` alimenta o cabeçalho; menu na ordem fixa de `surfaces.md`; item ativo marcado; folha &lt;1024px; Esc fecha. Sessão ausente/expirada → UX-LOGIN.
 
 - **CAP-3** (`FE-CAP-3`)
-  - **intent:** Cada superfície de domínio lista e detalha o agregado via BFF (master-detail + secundárias 1–N), na língua do glossário.
-  - **success:** Superfícies de `surfaces.md` cobrem POST/PUT/PATCH/DELETE e secundárias do OpenAPI espelhado na BFF; empty pt-BR + CTA quando puder criar; cold load com skeleton; recusa FR → refusal-banner com formulário retido; dados **só** via BFF (`docs/open-api/bff.yaml`).
+  - **intent:** Cada tela de domínio lista e detalha o agregado via BFF (master-detail + secundárias 1–N), na língua do glossário.
+  - **success:** Telas de `surfaces.md` cobrem POST/PUT/PATCH/DELETE e secundárias do OpenAPI espelhado na BFF; empty pt-BR + CTA quando puder criar; cold load com skeleton; recusa FR → refusal-banner com formulário retido; dados **só** via BFF (`docs/open-api/bff.yaml`).
 
 - **CAP-4** (`FE-CAP-4`)
   - **intent:** Leitura composta do semestre e vistas SPEC aparecem sem o cliente inventar join das nove OpenAPIs de domínio.
@@ -53,7 +53,7 @@ IDs estáveis `CAP-1`…`CAP-6`. Em épicos/stories cite **`FE-CAP-N`** (= o mes
   - **success:** UX-CLASSES com abas **Alunos \| Aulas \| Reservas** (Figma R07/R08 prevalece); UX-CLASS-ENROLLMENTS só associa Students existentes; UX-CLASS-LESSONS faz CRUD de Lesson (`POST /api/v1/lessons/generate` incluso); UX-LESSON-RESERVATIONS cobre a **aba Reservas** da turma (grade faixa×dia + Nova reserva) e o CRUD no detalhe da aula. Reviews de Class fora da UI v1.
 
 - **CAP-6** (`FE-CAP-6`)
-  - **intent:** Prof. Arruda e cada grupo entregam as superfícies do mapa fechado sem ser dono exclusivo da SPA.
+  - **intent:** Prof. Arruda e cada grupo entregam as telas do mapa fechado sem ser dono exclusivo da SPA.
   - **success:** Donos = `ownership.md` (**travado 2026-11-24**, próprio serviço — não cruzado): Arruda → UX-LOGIN, UX-HOME, UX-EMPLOYEES; G01 classes → UX-CLASSES, UX-CLASS-ENROLLMENTS; G02 lessons → UX-CLASS-LESSONS; G03 reservations → UX-LESSON-RESERVATIONS, UX-OCCUPANCY; G04 students → UX-STUDENTS, UX-STUDENT-READ; G05 courses → UX-COURSES; G06 resources → UX-RESOURCES; G07 professors → UX-PROFESSORS, UX-PROFESSOR-VIEW; G08 rooms → UX-ROOMS. Checklist `contribution.md`; tokens `DESIGN.md` prevalecem; Figma `FTSWNiR5rQHXqDizXFJYqp` é composição de referência (spines vencem mockup, **exceto** `class-tabs` / hub Turma — Figma R07/R08 prevalece).
 
 ## Constraints
@@ -80,16 +80,16 @@ IDs estáveis `CAP-1`…`CAP-6`. Em épicos/stories cite **`FE-CAP-N`** (= o mes
 
 ## Success signal
 
-No Compose, as quatro personas completam UJ-1–UJ-4 na SPA sem escolher microsserviço (SM-3); shell + employees demonstráveis pelo Prof. Arruda; cada grupo demonstra a UX do próprio serviço (SM-4 / FR-28); falha de login/composição mostra banner institucional sem stack trace; Figma e EXPERIENCE batem com as superfícies de `surfaces.md`; backlog FE cita `FE-CAP-*` + `UX-*` sem ambiguidade com CAPs do produto.
+No Compose, as quatro personas completam UJ-1–UJ-4 na SPA sem escolher microsserviço (SM-3); shell + employees demonstráveis pelo Prof. Arruda; cada grupo demonstra a UX do próprio serviço (SM-4 / FR-28); falha de login/composição mostra banner institucional sem stack trace; Figma e EXPERIENCE batem com as telas de `surfaces.md`; backlog FE cita `FE-CAP-*` + `UX-*` sem ambiguidade com CAPs do produto.
 
 ## Assumptions
 
 - Persistência do Bearer = memória de sessão da SPA até decisão contrária.
 - Cadastro de Student na UI (UX-STUDENTS) e associação na turma (UX-CLASS-ENROLLMENTS) vencem o PRD seed-only (OQ-PRD-1 aberta no produto).
 - Faixas só pelos códigos A–E, F–N, P (sem time picker livre).
-- Scaffold Angular + kit compartilhado no Epic 0 (Arruda) são pré-requisito do shell; não alteram o mapa de superfícies de CAP-6.
+- Scaffold Angular + kit compartilhado no Epic 0 (Arruda) são pré-requisito do shell; não alteram o mapa de telas de CAP-6.
 
 ## Open Questions
 
-- **OQ-PRD-1.** PRD FR-7/FR-9 ainda seed-only vs cadastro UI — dono: produto (closed-cras). Não bloqueia implementação das superfícies deste SPEC.
-- ~~**OQ-1.** Partição grupo↔superfície~~ **Fechada (2026-11-24)** — ver `ownership.md` (travada no CC).
+- **OQ-PRD-1.** PRD FR-7/FR-9 ainda seed-only vs cadastro UI — dono: produto (closed-cras). Não bloqueia implementação das telas deste SPEC.
+- ~~**OQ-1.** Partição grupo↔tela~~ **Fechada (2026-11-24)** — ver `ownership.md` (travada no CC).

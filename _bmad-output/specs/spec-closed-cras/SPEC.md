@@ -70,8 +70,8 @@ sources:
   - **success:** UI não chama o IdP (`keycloak-js` proibido); papéis literais `funcionario`|`coordenador`|`professor`|`student`; claims com IDs opacos; escritura obedece NFR-CTR-2; credencial recusada = 401 sem enumerar conta; create Employee não provisiona usuário no Keycloak. O serviço `employees` desta entrega não publica `GET /identidade/me`; os demais contextos seguem este capability.
 
 - **CAP-12**
-  - **intent:** Uma SPA Angular + Material (shell UX-LOGIN/HOME + superfícies EXPERIENCE): Prof. Arruda entrega UX-LOGIN, UX-HOME e UX-EMPLOYEES; cada grupo entrega a UX do **próprio** serviço, com tokens de DESIGN.md.
-  - **success:** Sem seletor de microsserviço; personas UJ-1–UJ-4 completam jornadas na UI (SM-3, SM-4); donos = OQ-1 fechada; dados só via BFF; Figma `FTSWNiR5rQHXqDizXFJYqp` é composição de referência. Contrato detalhado da SPA: companion `../spec-frontend/SPEC.md`. **Toda** superfície EXPERIENCE (UX-LOGIN…UX-STUDENT-READ), inclusive UX-CLASS-LESSONS e UX-LESSON-RESERVATIONS, é **responsiva** nas classes compact / medium / expanded (360px–1440px+; pivô nav 1024px) conforme EXPERIENCE *Responsive & Platform* — nenhuma tarefa “só desktop”; ACs de story cobrem as três classes.
+  - **intent:** Uma SPA Angular + Material (shell UX-LOGIN/HOME + telas EXPERIENCE): Prof. Arruda entrega UX-LOGIN, UX-HOME e UX-EMPLOYEES; cada grupo entrega a UX do **próprio** serviço, com tokens de DESIGN.md.
+  - **success:** Sem seletor de microsserviço; personas UJ-1–UJ-4 completam jornadas na UI (SM-3, SM-4); donos = OQ-1 fechada; dados só via BFF; Figma `FTSWNiR5rQHXqDizXFJYqp` é composição de referência. Contrato detalhado da SPA: companion `../spec-frontend/SPEC.md`. **Toda** tela EXPERIENCE (UX-LOGIN…UX-STUDENT-READ), inclusive UX-CLASS-LESSONS e UX-LESSON-RESERVATIONS, é **responsiva** nas classes compact / medium / expanded (360px–1440px+; pivô nav 1024px) conforme EXPERIENCE *Responsive & Platform* — nenhuma tarefa “só desktop”; ACs de story cobrem as três classes.
 
 ## Constraints
 
@@ -97,7 +97,7 @@ sources:
 - Criar Student a partir da tela de Turmas (associação só escolhe existentes); histórico acadêmico, notas e frequência; faixas E1/E2/O.
 - UI de `classes/.../reviews` (avaliações de turma) na v1 — endpoint existe no BFF, fora do EXPERIENCE.
 - Grade de ocupação de **salas** distintas de `reservations/ocupacao` (v1 = recursos por data+faixa).
-- Frontend “desktop-only”, breakpoints ignorados, scroll horizontal em tabelas (exceto faixa-picker/ocupação), FAB, ou superfícies sem ACs compact/medium/expanded.
+- Frontend “desktop-only”, breakpoints ignorados, scroll horizontal em tabelas (exceto faixa-picker/ocupação), FAB, ou telas sem ACs compact/medium/expanded.
 - Federação CAFe/BAITA de produção; EKS/Terraform cloud da edição 2026-1; identidade Mongo=Employee (mesmo UUID) ou copiar cadastro pessoal no contexto `professors` (Mongo como store é permitido se `employeeId` 1–1 e o store não vaza no contrato); provisionar Keycloak automaticamente ao criar Employee.
 
 ## Success signal
@@ -117,7 +117,7 @@ Em laboratório (compose), as quatro personas completam UJ-1–UJ-4 na UI sem es
 
 ## Open Questions
 
-- ~~**OQ-1.** Emparelhamento grupo↔superfície~~ **Fechada (2026-11-24):** Prof. Arruda → UX-LOGIN, UX-HOME, UX-EMPLOYEES; cada grupo → UX do próprio serviço (mapa em `spec-frontend/ownership.md` e `capability-map.md`). Reverte o frontend cruzado anterior (FR-28).
+- ~~**OQ-1.** Emparelhamento grupo↔tela~~ **Fechada (2026-11-24):** Prof. Arruda → UX-LOGIN, UX-HOME, UX-EMPLOYEES; cada grupo → UX do próprio serviço (mapa em `spec-frontend/ownership.md` e `capability-map.md`). Reverte o frontend cruzado anterior (FR-28).
 - **OQ-3.** LessonTopic: `syllabusItemId` obrigatório, enunciado extra obrigatório, ou pelo menos um dos dois? Default de demo acima até fechar.
 - **OQ-ARCH-1.** Qual contexto usa Mongo vs PostgreSQL no cold-start? Default: escolha por grupo no README do submódulo; compose sempre sobe ambos. Dono: bootstrap da malha / grupos.
 - ~~**OQ-PRD-1.** PRD FR-7/FR-9 seed-only~~ **Fechada (2026-11-24, PM/OV-11):** cadastro Student na UI (UX-STUDENTS) + associação na turma prevalecem; reconciliar texto do PRD é follow-up editorial.

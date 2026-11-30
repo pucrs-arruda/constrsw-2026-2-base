@@ -350,3 +350,23 @@ groups:
         annotations:
           summary: "Health check do Classes falhou"
           description: "O endpoint de health check do servi?o Classes est? retornando erro"
+
+      - alert: BffHealthCheckFailed
+        expr: probe_success{job="health-checks",service="bff"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          service: bff
+        annotations:
+          summary: "Health check da BFF falhou"
+          description: "O endpoint de health da BFF API esta retornando erro"
+
+      - alert: FrontendHealthCheckFailed
+        expr: probe_success{job="health-checks",service="frontend"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          service: frontend
+        annotations:
+          summary: "Health check do frontend falhou"
+          description: "O endpoint de health do frontend esta retornando erro"

@@ -57,11 +57,11 @@ next_skills: [bmad-spec, bmad-create-epics-and-stories, bmad-check-implementatio
 
 ### Epic Impact
 
-Todos os épicos 1–8 mudam de **dono** e vários mudam de **escopo de superfície**. Epic 0 absorve employees. Conteúdo de ACs (BFF, GWT, responsivo) em grande parte reaproveitável; metadados Owner/Refs/FR Coverage Map devem ser regenerados.
+Todos os épicos 1–8 mudam de **dono** e vários mudam de **escopo de tela**. Epic 0 absorve employees. Conteúdo de ACs (BFF, GWT, responsivo) em grande parte reaproveitável; metadados Owner/Refs/FR Coverage Map devem ser regenerados.
 
-**Matriz alvo — TRAVADA pelo usuário (2026-11-24)** — alinhada a `ownership.md`; CE não pode alterar donos/superfícies:
+**Matriz alvo — TRAVADA pelo usuário (2026-11-24)** — alinhada a `ownership.md`; CE não pode alterar donos/telas:
 
-| Epic | Dono | Superfícies (somente estas) | Origem do conteúdo atual |
+| Epic | Dono | Telas (somente estas) | Origem do conteúdo atual |
 |---|---|---|---|
 | 0 | Prof. Arruda | UX-LOGIN, UX-HOME, UX-EMPLOYEES (+ scaffold Angular + kit compartilhado BFF/UI, pré-requisito do shell) | Epic 0 + Epic 1 atual |
 | 1 | Grupo 01 (`classes`) | UX-CLASSES, UX-CLASS-ENROLLMENTS | Fatia Epic 7 atual |
@@ -107,7 +107,7 @@ Nenhum código Angular neste CC. Quick-dev só após CE+IR. Compose/porta 4200 /
 
 - **Não** rollback (não há implementação FE dos épicos).
 - **Não** cortar MVP de telas — só corrigir donos e refs.
-- Reaproveitar ACs existentes onde a superfície não muda.
+- Reaproveitar ACs existentes onde a tela não muda.
 - Effort: Medium (1 sessão SP + 1 sessão CE + IR). Risk: Medium (renumeração quebra sprint-status antigo — aceitável, tudo ainda backlog).
 
 **Racional.** O gap não é “falta story X”; é **matriz de ownership errada** + **contrato SPA não é FR-fonte**. Patch manual story-a-story é mais arriscado que CE com baseline + matriz alvo.
@@ -179,7 +179,7 @@ Substituir mapa FR1→Epic1 (employees) por:
 
 - FE-CAP-1 → Epic 0 (login/sessão)
 - FE-CAP-2 → Epic 0 (shell)
-- FE-CAP-3 → Epics 0–8 (master-detail por superfície)
+- FE-CAP-3 → Epics 0–8 (master-detail por tela)
 - FE-CAP-4 → Epics com T3/vistas/ocupação (4,6,7,3,…)
 - FE-CAP-5 → Epics 1–3 (hierarquia)
 - FE-CAP-6 → transversal (ownership/contribution) + Epic 0 employees
@@ -250,7 +250,7 @@ FR-fonte canônica (obrigatório nos inputDocuments):
 - surfaces.md, ownership.md, contribution.md, stack.md
 - EXPERIENCE.md + DESIGN.md (ux-…-2026-11-23)
 - docs/open-api/bff.yaml
-Trace secundário: PRD + SPEC-closed-cras (não ditam dono de superfície).
+Trace secundário: PRD + SPEC-closed-cras (não ditam dono de tela).
 
 Partição OBRIGATÓRIA — travada pelo usuário 2026-11-24 (próprio serviço, NÃO cruzado; não reordenar donos):
 - Prof. Arruda → Epic 0: UX-LOGIN, UX-HOME, UX-EMPLOYEES (+ scaffold + kit compartilhado)
@@ -289,7 +289,7 @@ Contrato (ler nesta ordem):
 Não inventar stack (proibido React/Vite/TanStack/keycloak-js).
 
 Escopo: só scaffold + tema tokens + wire Compose/porta 4200 + shell em branco responsivo 360/768/1280.
-Fora: login completo (0.3), HTTP kit (0.5), superfícies de domínio.
+Fora: login completo (0.3), HTTP kit (0.5), telas de domínio.
 
 ACs da story são a verdade de aceite. Entregar código reviewável no submódulo frontend/ + ponteiro no repo base se necessário.
 pt-BR na UI. Não imprimir .env.

@@ -190,7 +190,7 @@ O teste **falha** se duas unidades compliant não fecham malha ou produzem SM-5/
 
 **Unidade B (`frontend/src/shell`).** Após login, chama `GET /v1/identidade/me` no **proxy BFF** roteado para módulo `employees` (primeiro módulo registrado). Student recebe shape Employee; papel errado na home.
 
-**Unidade C (superfície UX-S*, grupo cruzado).** TanStack Query **sem** `credentials: 'include'` em metade das superfícies — AD-8 não pina QueryClient global.
+**Unidade C (tela UX-S*, grupo cruzado).** TanStack Query **sem** `credentials: 'include'` em metade das telas — AD-8 não pina QueryClient global.
 
 **ADs cumpridos:** AD-4 (sem Keycloak no browser), AD-6 (CORS BFF), AD-8 (uma SPA, dados via BFF).
 
@@ -203,7 +203,7 @@ O teste **falha** se duas unidades compliant não fecham malha ou produzem SM-5/
 ## Achados laterais (mesmo teste)
 
 - **AD-2:** `ReservationLine` (`kind`, `targetId`), `WeeklySlot.diaDaSemana`, Room/Resource/InventoryItem, envelope `OcupacaoFaixa`, query `GET /v1/reservations?lessonId=&kind=` — tokens citados na prosa AD-5, não no Rule AD-2.
-- **OQ-3 + UX-S7:** default AD-8 até fechar; grupo `lessons` vs superfície cruzada ainda pode publicar shapes diferentes em paralelo — consumidor deve ser OpenAPI de `lessons` (pinar em AD-8).
+- **OQ-3 + UX-S7:** default AD-8 até fechar; grupo `lessons` vs tela cruzada ainda pode publicar shapes diferentes em paralelo — consumidor deve ser OpenAPI de `lessons` (pinar em AD-8).
 - **OQ-ARCH-1:** Mongo vs PG por contexto não quebra HTTP, mas duplica mental model de Employee/Professor se grupos escolherem stores opostos para pares simétricos — risco de cópia de campo (`ativo` vs `active`).
 - **AD-11:** contrato BFF↔domínio verifica YAML; não detecta nested Room em Lesson (H5) se teste só na fronteira BFF.
 - **Deferred codegen OpenAPI:** dois geradores “green” amplificam H1/H3/H9.

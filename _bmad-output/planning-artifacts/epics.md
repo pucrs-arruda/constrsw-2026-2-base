@@ -49,7 +49,7 @@ FE-CAP-1: Operador autentica/encerra sessão só via oauth; SPA usa Bearer na BF
 
 FE-CAP-2: App-shell único (hambúrguer, marca, identidade, Sair) sem escolher microsserviço. Success: UX-HOME + shell em rotas autenticadas; `GET /api/v1/identidade/me`; menu ordem `surfaces.md`; folha &lt;1024px; sessão ausente→LOGIN.
 
-FE-CAP-3: Superfícies de domínio lista/detalhe + secundárias 1–N via BFF, glossário pt-BR. Success: POST/PUT/PATCH/DELETE + secundárias OpenAPI BFF; empty+CTA; skeleton; refusal-banner com form retido; dados só BFF.
+FE-CAP-3: Telas de domínio lista/detalhe + secundárias 1–N via BFF, glossário pt-BR. Success: POST/PUT/PATCH/DELETE + secundárias OpenAPI BFF; empty+CTA; skeleton; refusal-banner com form retido; dados só BFF.
 
 FE-CAP-4: Leitura composta T3 + vistas sem join de nove OpenAPIs. Success: GETs students/professors/courses/rooms com `classes[]` (sem year/semester no cliente); resources com `reservations[]`; T3 falha→503 banner; UX-OCCUPANCY; UX-PROFESSOR-VIEW; UX-STUDENT-READ = composição cliente.
 
@@ -89,7 +89,7 @@ NFR-SESSION: Bearer em memória de sessão (não localStorage longo); cookie htt
 NFR-AUTHORITY: SPEC-frontend > EXPERIENCE > DESIGN > Figma; closed-cras vence FRs de produto.
 NFR-LGPD-2/3: Ocupação/vistas sem nominativo indevido; roster não em Reservation.
 NFR-OBS: Compose sobe FE; `/health` BFF não é tela.
-NFR-TEST: E2E UJ-1…UJ-4 na UI contra compose (AD-11) — após superfícies.
+NFR-TEST: E2E UJ-1…UJ-4 na UI contra compose (AD-11) — após telas.
 
 ### Additional Requirements
 
@@ -118,7 +118,7 @@ UX-DR13: UX-LESSON-RESERVATIONS — CRUD; faixa-picker A–E,F–N,P.
 UX-DR14: UX-OCCUPANCY — data + faixaId → OccupancyItem (recursos); não grade de salas.
 UX-DR15: UX-PROFESSOR-VIEW e UX-STUDENT-READ — composição cliente; banners 503.
 UX-DR16: refusal-banner / identity-banner / confirm-dialog / skeleton-block (State Patterns).
-UX-DR17: Gate responsivo 360/768/1280 em toda superfície; touch ≥48px compact/medium; dialog fullscreen compact; WCAG 1.4.10.
+UX-DR17: Gate responsivo 360/768/1280 em toda tela; touch ≥48px compact/medium; dialog fullscreen compact; WCAG 1.4.10.
 UX-DR18: Microcopy pt-BR; glossário travado.
 UX-DR19: A11y — h1 page-header; `role="alert"`; AccessibilityFeature lista nomeada.
 UX-DR20: Exibir `classes[]` T3 em Professors/Students/Rooms/Courses e `reservations[]` em Resources; AcademicAffiliation ≠ classes[].
@@ -127,7 +127,7 @@ UX-DR20: Exibir `classes[]` T3 em Professors/Students/Rooms/Courses e `reservati
 
 FE-CAP-1: Epic 0 — auth oauth / UX-LOGIN / sessão Bearer
 FE-CAP-2: Epic 0 — app-shell / UX-HOME / menu
-FE-CAP-3: Epics 0–8 — master-detail BFF por superfície do dono
+FE-CAP-3: Epics 0–8 — master-detail BFF por tela do dono
 FE-CAP-4: Epics 3,4,6,7,8 — T3 + UX-OCCUPANCY + vistas (OCCUPANCY=E3; STUDENT-READ=E4; RESOURCES T3=E6; PROF-VIEW=E7; rooms/professors/students/courses T3 nos respectivos)
 FE-CAP-5: Epics 1–3 — hierarquia Turma→Aulas→Reservas
 FE-CAP-6: Epic 0–8 — ownership/contribution (transversal; employees em E0)
@@ -950,11 +950,11 @@ So that room usage is visible without local joins.
 
 ### FR coverage (SPEC-frontend)
 - FE-CAP-1/2 → Stories 0.2–0.4
-- FE-CAP-3 employees → Stories 0.6–0.9; demais superfícies → Epics 1–8
+- FE-CAP-3 employees → Stories 0.6–0.9; demais telas → Epics 1–8
 - FE-CAP-4 → Stories 3.4, 4.3–4.5, 5.4, 6.4, 7.1/7.3/7.5, 8.4
 - FE-CAP-5 → Stories 1.1–1.4, 2.1–2.2, 3.1–3.3
 - FE-CAP-6 → Epic 0 ownership/scaffold + contribution em Refs
-- FR-SURF-* → 15/15 superfícies com story dona = ownership travado
+- FR-SURF-* → 15/15 telas com story dona = ownership travado
 - FR-UI-NAV/T3/REFS → Epic 0 + domain epics
 
 ### UX-DR coverage

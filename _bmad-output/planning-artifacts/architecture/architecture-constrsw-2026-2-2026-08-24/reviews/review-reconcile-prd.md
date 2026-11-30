@@ -101,9 +101,9 @@ AuthZ da spine (“quatro papéis; gateway recusa **escrita** fora de NFR-CTR-2;
 
 **PRD §4 + FR-28.** Sucesso de grupo inclui telas de **outro** domínio. O grupo de `employees` **não** implementa as telas de Employee; a restrição “não o próprio” já vale; o emparelhamento é OQ-1. NFR de feature: quem desenha a tela de Class consome `courseId` / `employeeId` via Professor, não inventa `pessoa`.
 
-**Spine AD-8.** Superfícies exclusivas; “no máximo um grupo por UX-S*”; emparelhamento = OQ-1. **Deferred OQ-1:** a spine não atribui donos — e **não herda a restrição** “não o próprio contexto de backend”.
+**Spine AD-8.** Telas exclusivas; “no máximo um grupo por UX-S*”; emparelhamento = OQ-1. **Deferred OQ-1:** a spine não atribui donos — e **não herda a restrição** “não o próprio contexto de backend”.
 
-**Efeito.** OQ-1 pode ser fechado atribuindo ao grupo `employees` a superfície de Employee (único dono, satisfaz “máximo um grupo”) e ainda violar FR-28. A peça “força consumo do contrato alheio” depende dessa restrição, não só de tokens no AD-2.
+**Efeito.** OQ-1 pode ser fechado atribuindo ao grupo `employees` a tela de Employee (único dono, satisfaz “máximo um grupo”) e ainda violar FR-28. A peça “força consumo do contrato alheio” depende dessa restrição, não só de tokens no AD-2.
 
 **§4 “sucesso = par 1–N **e** BFF **e** gateway **e** telas alheias” / “não é sucesso: modelo mais rico; backend órfão do BFF; dono exclusivo de BFF/OAuth”.** Os ADs 4/6/8 fatiam as peças; a conjunção (não vale entregar só o par 1–N) e o anti-sucesso “modelo mais rico que os outros” (SM-C1) não viram invariante. Relacionado: SM-C2 (não otimizar cobertura SIGRH) e SM-C3 (não usar “reservas criadas” como KPI — empurraria 18 retenções) — AD-5 *Prevents* 18 reservas; o counter-metric como restrição de produto não aterrissou.
 
@@ -193,7 +193,7 @@ Arquitetura *além* do PRD (ROPC, NestJS no BFF, portas, paved path Spring vs Ne
 | FR-26, FR-29 | sim | AD-5, AD-6. |
 | FR-27 | sim | AD-4. |
 | FR-28 | parcial | SPA única sim; “não o próprio”: G4. |
-| FR-31 | parcial | Superfície UX-S8. AuthZ por atribuição: G3. |
+| FR-31 | parcial | Tela UX-S8. AuthZ por atribuição: G3. |
 | NFR-CTR-1–4 | sim o bastante | Diagrama, escrita, `[início,fim)`, E1/E2. CTR-3 como “defeito de produto”: tom, não Rule. |
 | NFR-LGPD-1–4 | reivindicado ≠ carregado | G3. LGPD-3 sim. |
 | NFR-Q-1, Q-2 | sim | AD-7, AD-8. |

@@ -72,7 +72,7 @@ Carga de Student: `[ASSUMPTION]` artefato JSON (não CSV) no seed/import; idempo
 
 Cada grupo pluga o **próprio** domínio no BFF e a UX do **próprio** serviço no frontend. Shell (UX-LOGIN, UX-HOME) e UX-EMPLOYEES ficam com o **Prof. Arruda**. Quem implementa a UI de Class continua cliente do contrato via BFF (Course/Professor/Room) — não inventa `pessoa` nem ignora sala padrão vs sala efetiva. **OQ-1 fechada (2026-11-24).**
 
-| Superfície EXPERIENCE | Dono | Persona | O que mostra / faz |
+| Tela EXPERIENCE | Dono | Persona | O que mostra / faz |
 |---|---|---|---|
 | UX-LOGIN, UX-HOME | Prof. Arruda | — | Shell compartilhado |
 | UX-EMPLOYEES | Prof. Arruda | Funcionário | Employee + Dependent |

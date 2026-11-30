@@ -19,10 +19,24 @@ scrape_configs:
     metrics_path: '/metrics'
     scrape_interval: 10s
 
-  # Auth Service (NestJS — OpenTelemetry Prometheus exporter)
+  # Blackbox Exporter
+  - job_name: 'blackbox'
+    static_configs:
+      - targets: ['blackbox-exporter:9115']
+    metrics_path: '/metrics'
+    scrape_interval: 30s
+
+  # OAuth gateway (container oauth). O alerta AuthServiceDown usa job="auth".
   - job_name: 'auth'
     static_configs:
-      - targets: ['auth:9464']
+      - targets: ['oauth:8088']
+    metrics_path: '/metrics'
+    scrape_interval: 10s
+
+  # BFF API (container api) — exporter próprio na porta de métricas
+  - job_name: 'bff'
+    static_configs:
+      - targets: ['api:9464']
     metrics_path: '/metrics'
     scrape_interval: 10s
 
@@ -33,12 +47,6 @@ scrape_configs:
     metrics_path: '/api/v1/metrics'
     scrape_interval: 10s
 
-  # Professors Service (NestJS — OpenTelemetry Prometheus exporter)
-  - job_name: 'professors'
-    static_configs:
-      - targets: ['professors:9465']
-    scrape_interval: 10s
-
   # Lessons Service (OpenTelemetry)
   - job_name: 'lessons'
     static_configs:
@@ -46,18 +54,18 @@ scrape_configs:
     metrics_path: '/metrics'
     scrape_interval: 10s
 
-  # Reservations Service (OpenTelemetry)
+  # Reservations Service (Spring Actuator)
   - job_name: 'reservations'
     static_configs:
-      - targets: ['reservations:9091']
-    metrics_path: '/metrics'
+      - targets: ['reservations:8109']
+    metrics_path: '/actuator/prometheus'
     scrape_interval: 10s
 
-  # Resources Service (OpenTelemetry)
+  # Resources Service
   - job_name: 'resources'
     static_configs:
-      - targets: ['resources:9091']
-    metrics_path: '/metrics'
+      - targets: ['resources:8106']
+    metrics_path: '/api/v1/metrics'
     scrape_interval: 10s
 
   # Rooms Service (OpenTelemetry)
@@ -67,25 +75,18 @@ scrape_configs:
     metrics_path: '/metrics'
     scrape_interval: 10s
 
-  # Students Service (.NET - OpenTelemetry)
-  - job_name: 'students'
-    static_configs:
-      - targets: ['students:8080']
-    metrics_path: '/api/v1/metrics'
-    scrape_interval: 10s
-
-  # Employees Service (Spring Boot Actuator + Micrometer Prometheus)
+  # Employees Service — /metrics (actuator/prometheus responde 500 neste build)
   - job_name: 'employees'
     static_configs:
       - targets: ['employees:8080']
-    metrics_path: '/actuator/prometheus'
+    metrics_path: '/metrics'
     scrape_interval: 10s
 
-  # Classes Service (.NET - OpenTelemetry)
+  # Classes Service
   - job_name: 'classes'
     static_configs:
-      - targets: ['classes:8080']
-    metrics_path: '/api/v1/metrics'
+      - targets: ['classes:8107']
+    metrics_path: '/metrics'
     scrape_interval: 10s
 
   # Keycloak (métricas expostas na porta de management)
@@ -95,38 +96,79 @@ scrape_configs:
     metrics_path: '/metrics'
     scrape_interval: 30s
 
-  # PostgreSQL (se expuser métricas via postgres_exporter)
+  # PostgreSQL
   - job_name: 'postgresql'
     static_configs:
       - targets: ['postgresql-exporter:9187']
     metrics_path: '/metrics'
     scrape_interval: 30s
 
-  # MongoDB (se expuser métricas via mongodb_exporter)
+  # MongoDB
   - job_name: 'mongodb'
     static_configs:
       - targets: ['mongodb-exporter:9216']
     metrics_path: '/metrics'
     scrape_interval: 30s
 
-  # Health Checks via Blackbox Exporter
+  # Health checks HTTP via Blackbox. Labels service/layer alimentam o dashboard Grafana.
   - job_name: 'health-checks'
     metrics_path: /probe
     params:
       module: [http_2xx]
+    scrape_interval: 30s
     static_configs:
-      - targets:
-        - http://auth:3001/health
-        - http://keycloak:9001/health/ready
-        - http://courses:8080/api/v1/health
-        - http://professors:3002/api/v1/health
-        - http://lessons:3000/api/v1/health
-        - http://reservations:8080/api/v1/health
-        - http://resources:3000/api/v1/health
-        - http://rooms:3000/api/v1/health
-        - http://students:8080/api/v1/health
-        - http://employees:8080/health
-        - http://classes:8080/api/v1/health
+      - targets: ['http://keycloak:9001/health']
+        labels:
+          service: keycloak
+          layer: infrastructure
+      - targets: ['http://oauth:8088/health']
+        labels:
+          service: oauth
+          layer: infrastructure
+      - targets: ['http://employees:8080/api/v1/health']
+        labels:
+          service: employees
+          layer: backend
+      - targets: ['http://professors:8102/api/v1/health']
+        labels:
+          service: professors
+          layer: backend
+      - targets: ['http://students:8080/health']
+        labels:
+          service: students
+          layer: backend
+      - targets: ['http://courses:8080/api/v1/health']
+        labels:
+          service: courses
+          layer: backend
+      - targets: ['http://rooms:9091/health']
+        labels:
+          service: rooms
+          layer: backend
+      - targets: ['http://resources:8106/api/v1/health']
+        labels:
+          service: resources
+          layer: backend
+      - targets: ['http://classes:8107/api/v1/health']
+        labels:
+          service: classes
+          layer: backend
+      - targets: ['http://lessons:9091/health']
+        labels:
+          service: lessons
+          layer: backend
+      - targets: ['http://reservations:8109/api/v1/health']
+        labels:
+          service: reservations
+          layer: backend
+      - targets: ['http://api:3001/health']
+        labels:
+          service: bff
+          layer: bff
+      - targets: ['http://frontend:80/health']
+        labels:
+          service: frontend
+          layer: frontend
     relabel_configs:
       - source_labels: [__address__]
         target_label: __param_target
@@ -134,4 +176,3 @@ scrape_configs:
         target_label: instance
       - target_label: __address__
         replacement: blackbox-exporter:9115
-    scrape_interval: 30s

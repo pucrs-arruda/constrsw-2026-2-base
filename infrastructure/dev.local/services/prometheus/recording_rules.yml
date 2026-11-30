@@ -1,1 +1,10 @@
- 
+groups:
+  - name: constrsw_availability
+    interval: 30s
+    rules:
+      - record: constrsw:probe_up
+        expr: max by (service, layer) (probe_success)
+      - record: constrsw:probe_latency_seconds
+        expr: max by (service, layer) (probe_duration_seconds)
+      - record: constrsw:bff_requests_per_second
+        expr: sum by (status) (rate(bff_http_requests_total[5m]))

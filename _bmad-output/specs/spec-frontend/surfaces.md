@@ -1,4 +1,4 @@
-# Superfícies — Frontend
+# Telas — Frontend
 
 Inventário canônico da SPA (IDs EXPERIENCE 2026-11-23). Detalhe de fluxo/microcopy: companion EXPERIENCE. Donos: `ownership.md`.
 

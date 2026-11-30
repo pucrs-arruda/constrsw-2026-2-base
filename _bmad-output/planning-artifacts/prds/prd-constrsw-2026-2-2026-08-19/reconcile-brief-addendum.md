@@ -40,7 +40,7 @@ Não é lacuna deste input: frontend cruzado e gateway REST/Keycloak — o adden
 ### G3 — Plano de ensino como payload `courses` → consulta do estudante
 
 - **Ideia no input:** “Plano de ensino é publicação datada *antes* do período (CNE/CES) — **payload `courses` → consulta do estudante**.”
-- **Silêncio/diluição no PRD:** FR-11 diz que Student (e Professor) leem o plano publicado. **UJ-4 e FR-19** — a única superfície de leitura do Student — são *onde / o quê / tem avaliação?* via Lesson + LessonTopic + `flagAvaliacao`. Bibliografia e critério do Course que não viraram tópico de aula não têm jornada.
+- **Silêncio/diluição no PRD:** FR-11 diz que Student (e Professor) leem o plano publicado. **UJ-4 e FR-19** — a única tela de leitura do Student — são *onde / o quê / tem avaliação?* via Lesson + LessonTopic + `flagAvaliacao`. Bibliografia e critério do Course que não viraram tópico de aula não têm jornada.
 - **Qualitativo dropped:** o plano como *documento publicado ao aprendiz* (direito CNE/CES), não só como estoque de itens que o professor puxa para a aula. “O quê” da UJ-4 virou fragmento de Lesson, não a publicação datada de `courses`.
 - **Severidade:** should-fix (antes do UX fechar UJ-4 só como lista de aulas).
 

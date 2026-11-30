@@ -20,7 +20,7 @@
 
 ## Coverage
 
-| Superfície | Status |
+| Tela | Status |
 |---|---|
 | UX-LOGIN | Exercitada (recusa + sucesso + logout) |
 | UX-HOME / shell | Exercitada |
@@ -55,4 +55,4 @@ Ver `frontend/e2e/README.md`.
 
 - Remover bridge quando o BFF proxiar employees
 - Incluir `npm run e2e` no CI do frontend
-- Ampliar E2E conforme novas superfícies saírem do placeholder
+- Ampliar E2E conforme novas telas saírem do placeholder

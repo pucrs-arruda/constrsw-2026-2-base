@@ -21,7 +21,7 @@
 | Nove grupos implementam gateway REST no próprio serviço (papéis/escopos); sem dono exclusivo do IdP | AD-4: resource-server + JWKS + `GET /v1/identidade/me` + catálogo `roles-scopes.yaml` por PR; Prevents “um grupo dono do IdP” e “nove endpoints de login” |
 | Módulo `oauth` compartilhado (contratos); todos plugam | Paradigma + AD-3/AD-4: realm + fragmento OpenAPI + catálogo + adapters de referência; não é 10º domínio |
 | Federação CAFe/BAITA fora da v1 | AD-4 + Deferred |
-| BFF: composição; cada grupo incorpora o **próprio** domínio; telas de domínio alheio = frontend cruzado | AD-6 módulos `backend/bff/src/modules/<contexto>/`; AD-8 superfícies UX-S* + OQ-1 |
+| BFF: composição; cada grupo incorpora o **próprio** domínio; telas de domínio alheio = frontend cruzado | AD-6 módulos `backend/bff/src/modules/<contexto>/`; AD-8 telas UX-S* + OQ-1 |
 | Sem sensores no caminho crítico | AD-7 / NFR-Q-2: ocupação v1 agendada |
 | Sem app nativo (formato web) | AD-8: uma SPA Vite; sem SSR/RSC |
 
@@ -139,7 +139,7 @@ Não são invariantes da malha, mas o addendum pedia que não se inventasse moto
 
 ### G8 — Mapa de capacidades some UX-S6 / UX-S7
 
-- **No addendum:** “Abrir Class + esqueleto” (coordenador) e “Ajustar Lesson + Reservation” (professor) são superfícies de primeiro nível.
+- **No addendum:** “Abrir Class + esqueleto” (coordenador) e “Ajustar Lesson + Reservation” (professor) são telas de primeiro nível.
 - **Na spine:** FR-13–16 e FR-17/18/23/24 **não** citam UX-S6/S7, enquanto S1–S5 e S8–S9 citam. A spine disse que não relita telas — ok — mas o mapa ficou assimétrico.
 - **Severidade:** low (OQ-1 continua aberto; não atribui donos).
 - **Ação sugerida:** duas células no mapa, sem fechar OQ-1.

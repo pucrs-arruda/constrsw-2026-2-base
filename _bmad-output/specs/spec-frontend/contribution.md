@@ -1,16 +1,16 @@
 # Contribuição por grupo — Frontend
 
-A SPA é compartilhada: **sem dono exclusivo** (exceto shell + employees = Prof. Arruda). Cada grupo entrega as superfícies do próprio contexto.
+A SPA é compartilhada: **sem dono exclusivo** (exceto shell + employees = Prof. Arruda). Cada grupo entrega as telas do próprio contexto.
 
-## Checklist da superfície
+## Checklist da tela
 
-1. Criar/atualizar pasta da superfície sob `frontend/` (ex. `src/app/surfaces/<id>/` ou convenção já adotada no scaffold).
-2. Registrar rota no roteador do shell; item de menu só se a superfície estiver no menu de topo (`surfaces.md`).
+1. Criar/atualizar pasta da tela sob `frontend/` (ex. `src/app/surfaces/<id>/` ou convenção já adotada no scaffold).
+2. Registrar rota no roteador do shell; item de menu só se a tela estiver no menu de topo (`surfaces.md`).
 3. Consumir **somente** BFF (`/api/v1/...`) e oauth (`/login`, `/refresh`, `/logout`) — nunca OpenAPI de domínio direto.
 4. Aplicar tokens SCSS / tema de `DESIGN.md`; componentes Material da tabela EXPERIENCE (Component Patterns).
-5. Estados: cold skeleton, empty pt-BR, refusal-banner, banner 503 de composição quando a superfície usa T3.
-6. Testes: unit do componente/serviço da superfície; E2E da jornada do domínio quando a stack Compose do domínio + BFF estiver no ar.
-7. Não alterar superfícies de outro dono sem coordenação (`ownership.md`).
+5. Estados: cold skeleton, empty pt-BR, refusal-banner, banner 503 de composição quando a tela usa T3.
+6. Testes: unit do componente/serviço da tela; E2E da jornada do domínio quando a stack Compose do domínio + BFF estiver no ar.
+7. Não alterar telas de outro dono sem coordenação (`ownership.md`).
 8. Mudanças no shell (UX-LOGIN/HOME) ou em shared UI exigem alinhamento com Prof. Arruda.
 9. Story / quick-dev: bloco `Refs` com `FE-CAP-N` + `UX-*` + ownership + path (`traceability.md`).
 
@@ -52,4 +52,4 @@ docs/open-api/bff.yaml
 docs/open-api/<openapi-do-contexto>.yaml
 ```
 
-Escopo típico: **somente** as pastas da superfície do dono + registro de rota. Parar se a tarefa exigir alterar shell ou superfície alheia sem coordenação.
+Escopo típico: **somente** as pastas da tela do dono + registro de rota. Parar se a tarefa exigir alterar shell ou tela alheia sem coordenação.

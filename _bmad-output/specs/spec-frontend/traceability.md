@@ -19,7 +19,7 @@ Contrato obrigatório para CE / IR / quick-dev:
 3. EXPERIENCE.md + DESIGN.md (ux-…-2026-11-23)
 4. `docs/open-api/bff.yaml`
 
-PRD e closed-cras = **trace secundário** (FRs de produto); não ditam dono de superfície.
+PRD e closed-cras = **trace secundário** (FRs de produto); não ditam dono de tela.
 
 ## Bloco Refs (obrigatório em cada story FE)
 
@@ -30,9 +30,9 @@ UX: _bmad-output/planning-artifacts/ux-designs/ux-constrsw-2026-2-2026-11-23/{EX
 OpenAPI: docs/open-api/bff.yaml
 ```
 
-## Mapa FE-CAP → superfícies (resumo)
+## Mapa FE-CAP → telas (resumo)
 
-| FE-CAP | Superfícies / escopo |
+| FE-CAP | Telas / escopo |
 |---|---|
 | FE-CAP-1 | UX-LOGIN (+ sessão oauth/Bearer) |
 | FE-CAP-2 | UX-HOME / app-shell / menu |
@@ -41,7 +41,7 @@ OpenAPI: docs/open-api/bff.yaml
 | FE-CAP-5 | UX-CLASSES → UX-CLASS-ENROLLMENTS / UX-CLASS-LESSONS → UX-LESSON-RESERVATIONS |
 | FE-CAP-6 | Partição ownership (Arruda + G01–G08); contribution; tokens DESIGN |
 
-Donos por superfície: `ownership.md` (travado 2026-11-24).
+Donos por tela: `ownership.md` (travado 2026-11-24).
 
 ## Épicos alvo (pós-CE)
 

@@ -72,7 +72,7 @@ Variantes editáveis (auto-layout + instances). Larguras: compact **360**, mediu
 
 Componentes novos na página Components: `IconButton/MoreActions` `35:652`, `ListItem/Compact` `35:688` (Meta Nenhuma/Tertiary/Gold), `AppBar/Compact` `35:689`.
 
-As demais superfícies (Funcionários/Professores/Alunos/Recursos/Disciplinas/Turmas lista e detalhe) seguem o padrão de R04/R05 a partir das spines e não ganham frame próprio.
+As demais telas (Funcionários/Professores/Alunos/Recursos/Disciplinas/Turmas lista e detalhe) seguem o padrão de R04/R05 a partir das spines e não ganham frame próprio.
 
 Componentes novos para a Lib: `ListItem/Compact` (72dp), `IconButton/MoreActions` (40dp, toque 48dp), `AppBar/Compact` (sem caption nem nome), `Dialog/FullScreen`.
 

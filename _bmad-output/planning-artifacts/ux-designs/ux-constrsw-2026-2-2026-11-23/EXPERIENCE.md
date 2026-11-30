@@ -40,7 +40,7 @@ V1 claro apenas. Sem modo offline. Código Angular vive em `frontend/` (compose 
 
 Língua da UI: **português do Brasil**. Paths/tags do OpenAPI permanecem em inglês no contrato; rótulos principais em português; ids técnicos (`faixaId`, etc.) só como apoio. Traceability CAP ↔ UX: `capability-map.md`.
 
-| ID | Superfície | CAP | Dono | Chega de | Propósito | BFF / OAuth |
+| ID | Tela | CAP | Dono | Chega de | Propósito | BFF / OAuth |
 |---|---|---|---|---|---|---|
 | UX-LOGIN | Login | CAP-11, CAP-12 | Prof. Arruda | URL fria / sessão expirada | Autenticar | `POST {oauth}/login` (+ refresh/logout) |
 | UX-HOME | Home / app-shell | CAP-12 | Prof. Arruda | Login ok | Shell + menu; landing autenticada | `GET /api/v1/identidade/me` |
@@ -70,7 +70,7 @@ Língua da UI: **português do Brasil**. Paths/tags do OpenAPI permanecem em ing
 9. Plano + roster → BFF composição (FR-31)
 10. Minhas aulas → BFF lessons (FR-19)
 
-**Hierarquia de escrita:** Turma → (Alunos + Aulas + Reservas) → Detalhe da Aula (CRUD da Lesson e das reservations daquela Lesson). Lessons e Reservations **não** são itens de menu de topo. Ocupação / Plano+roster / Minhas aulas são superfícies de **leitura SPEC** no menu.
+**Hierarquia de escrita:** Turma → (Alunos + Aulas + Reservas) → Detalhe da Aula (CRUD da Lesson e das reservations daquela Lesson). Lessons e Reservations **não** são itens de menu de topo. Ocupação / Plano+roster / Minhas aulas são telas de **leitura SPEC** no menu.
 
 Cada contexto de domínio: **lista + detalhe/master-detail** cobrindo POST/PUT/PATCH/DELETE e secundárias 1–N do OpenAPI. **Turma · Alunos:** só associa/desassocia Students existentes. **Turma · Aulas:** CRUD de Lesson. **Turma · Reservas:** hub do período (grade faixa×dia + Nova reserva, Figma R08C). **Aula · Reservas:** CRUD de Reservation da aula aberta (Figma 21). **Ocupação (menu)** continua sendo só recursos via `/ocupacao` — distinta da grade da aba Reservas.
 
@@ -115,7 +115,7 @@ Padrões de experiência ↔ Angular Material (CAP-12). Tokens de `DESIGN.md` pr
 |---|---|---|---|
 | app-shell | `mat-toolbar` + layout | Autenticadas | Hambúrguer esq.; Closed CRAS; usuário + **Sair** (`POST /logout` → UX-LOGIN). |
 | hamburger-nav | `mat-sidenav` + `mat-nav-list` | Autenticadas | Ordem fixa: Funcionários, Professores, Alunos, Salas de Aula, Recursos, Disciplinas, Turmas, Ocupação, Plano + roster, Minhas aulas. Ativo marcado. Folha &lt;1024px; Esc fecha. |
-| page-header | tipografia + `mat-chip` (contexto) | Cada contexto | Título pt-BR da superfície + caption de propósito. |
+| page-header | tipografia + `mat-chip` (contexto) | Cada contexto | Título pt-BR da tela + caption de propósito. |
 | login-panel | `mat-form-field` + `mat-button` | UX-LOGIN | Submit → `POST /login`. `201` → Bearer + Home. `401` banner sem enumerar conta. `503`/rede → “Identidade indisponível.” |
 | data-table | `mat-table` (+ CDK) | Listas | Linha abre detalhe. Sem infinite scroll. |
 | master-detail-panel | layout + `mat-card` opcional | Detalhes | Secundária 1–N só da principal selecionada. |
@@ -129,7 +129,7 @@ Padrões de experiência ↔ Angular Material (CAP-12). Tokens de `DESIGN.md` pr
 
 ## State Patterns
 
-| Estado | Superfície | Tratamento |
+| Estado | Tela | Tratamento |
 |---|---|---|
 | Repouso login | UX-LOGIN | Painel limpo; CTA Entrar. |
 | Credencial recusada | UX-LOGIN | Banner no painel; sem enumerar conta. |
@@ -152,7 +152,7 @@ Padrões de experiência ↔ Angular Material (CAP-12). Tokens de `DESIGN.md` pr
 ## Accessibility Floor
 
 - WCAG 2.2 AA.
-- `h1` do page-header recebe foco de leitura na mudança de superfície.
+- `h1` do page-header recebe foco de leitura na mudança de tela.
 - Banners de erro/identidade: `role="alert"`.
 - Chip de sala efetiva anuncia código / divergência / remoto.
 - AccessibilityFeature como lista nomeada, não checkbox “acessível”.
@@ -160,9 +160,9 @@ Padrões de experiência ↔ Angular Material (CAP-12). Tokens de `DESIGN.md` pr
 
 ## Responsive & Platform
 
-**Gate de implementação (CAP-12):** o frontend **não** está pronto para merge de superfície alguma sem passar compact **e** medium **e** expanded. Isso inclui scaffold/shell, Login, Home, todos os contextos de menu, **UX-CLASS-LESSONS** (aba Aulas), **UX-LESSON-RESERVATIONS** (aba Reservas da Turma + detalhe da Aula; refs Figma R07/R08 + frame 21).
+**Gate de implementação (CAP-12):** o frontend **não** está pronto para merge de tela alguma sem passar compact **e** medium **e** expanded. Isso inclui scaffold/shell, Login, Home, todos os contextos de menu, **UX-CLASS-LESSONS** (aba Aulas), **UX-LESSON-RESERVATIONS** (aba Reservas da Turma + detalhe da Aula; refs Figma R07/R08 + frame 21).
 
-Uma única SPA Angular, **responsiva de 360px a 1440px+**. Todas as superfícies do inventário (UX-LOGIN…UX-STUDENT-READ) funcionam em todas as classes; nenhuma tarefa é "só desktop". Classes de janela seguem a nomenclatura M3 (compact / medium / expanded), mantendo o pivô de navegação em **1024px** já decidido neste spine (o M3 padrão usa 840px).
+Uma única SPA Angular, **responsiva de 360px a 1440px+**. Todas as telas do inventário (UX-LOGIN…UX-STUDENT-READ) funcionam em todas as classes; nenhuma tarefa é "só desktop". Classes de janela seguem a nomenclatura M3 (compact / medium / expanded), mantendo o pivô de navegação em **1024px** já decidido neste spine (o M3 padrão usa 840px).
 
 | Classe | Largura | Frames de referência | Navegação | Conteúdo |
 |---|---|---|---|---|
@@ -196,7 +196,7 @@ Uma única SPA Angular, **responsiva de 360px a 1440px+**. Todas as superfícies
 
 **Definition of Done (cada story de UI):**
 
-1. Given viewport 360px / 768px / 1280px, When a superfície é usada, Then layout e ações seguem a tabela *Comportamento por componente* (sem overflow horizontal exceto faixa-picker/ocupação).
+1. Given viewport 360px / 768px / 1280px, When a tela é usada, Then layout e ações seguem a tabela *Comportamento por componente* (sem overflow horizontal exceto faixa-picker/ocupação).
 2. Given compact, When a data-table é exibida, Then vira lista de 2 linhas + “Mais ações”; sem scroll horizontal da tabela.
 3. Given compact ou medium, When o menu abre, Then é folha modal com scrim; Esc/scrim/item fecham; foco volta ao hambúrguer.
 4. Given formulário de criação/edição em compact, When abre, Then é dialog em tela cheia com ações no rodapé.

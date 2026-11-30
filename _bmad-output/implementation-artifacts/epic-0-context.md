@@ -4,7 +4,7 @@
 
 ## Goal
 
-Entregar a baseline compartilhada da SPA Closed CRAS: scaffold Angular 22 + Material com tokens de marca, autenticação só via oauth (Bearer no BFF), app-shell com menu fixo e a superfície de Funcionários (Employee + Dependent). Sem isso, os grupos não têm shell, kit HTTP/UI nem identidade operacional para plugar as demais superfícies em paralelo.
+Entregar a baseline compartilhada da SPA Closed CRAS: scaffold Angular 22 + Material com tokens de marca, autenticação só via oauth (Bearer no BFF), app-shell com menu fixo e a tela de Funcionários (Employee + Dependent). Sem isso, os grupos não têm shell, kit HTTP/UI nem identidade operacional para plugar as demais telas em paralelo.
 
 ## Stories
 
@@ -32,7 +32,7 @@ Entregar a baseline compartilhada da SPA Closed CRAS: scaffold Angular 22 + Mate
 - Origem HTTP de dados: BFF do Compose (tipicamente `localhost:8180`); auth no módulo `backend/oauth`.
 - Tema: tokens DESIGN prevalecem (primary `#0066B3`, navy, sky `#6DCDF6`, surfaces, error); v1 light-only; sem seletores frágeis `.mdc-*`; sem FAB / botão one-off fora das métricas M3 (app bar 64dp, nav item 56dp, ícone 24dp, botão 40dp, field 56dp).
 - Kit compartilhado: cliente HTTP só na base OpenAPI BFF; 401/503 mapeiam a banners; composição T3 503 → “Serviço de composição indisponível.” sem join parcial no cliente (padrão para epics seguintes).
-- Contribuição: superfícies sob `frontend/` (ex. `shell/`, `shared/`, `surfaces/ux-employees/`); registrar rotas no shell; item de menu só se estiver no menu de topo.
+- Contribuição: telas sob `frontend/` (ex. `shell/`, `shared/`, `surfaces/ux-employees/`); registrar rotas no shell; item de menu só se estiver no menu de topo.
 - Employee é system-of-record da pessoa institucional; Dependent é composição 0..\*; `id` estável; escrita típica com papel `funcionario`. Professor (epics posteriores) é is-a Employee — cadastro Employee precisa existir antes.
 
 ## UX & Interaction Patterns

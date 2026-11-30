@@ -21,6 +21,7 @@ volumes:
   # No terminal, criar o volume externo: docker volume create constrsw-mongodb-data
   constrsw-mongodb-data:
     external: true
+  constrsw-grafana-data:
 
 services:
 
@@ -40,6 +41,7 @@ services:
       - constrsw-prometheus-data:/prometheus
       - ./infrastructure/dev.local/services/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
       - ./infrastructure/dev.local/services/prometheus/alerts.yml:/etc/prometheus/alerts.yml
+      - ./infrastructure/dev.local/services/prometheus/recording_rules.yml:/etc/prometheus/recording_rules.yml
     networks:
       - constrsw
     ports:
@@ -79,6 +81,43 @@ services:
       - constrsw
     ports:
       - "9115:9115"
+    restart: always
+
+  # Grafana — painel de status (Prometheus). Anônimo só visualiza; o admin edita.
+  grafana:
+    container_name: grafana
+    image: grafana/grafana:13.2.4
+    environment:
+      GF_SERVER_ROOT_URL: "http://localhost:${FRONTEND_EXTERNAL_PORT:-4200}/grafana/"
+      GF_SERVER_SERVE_FROM_SUB_PATH: "true"
+      GF_SERVER_DOMAIN: localhost
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_SECURITY_ALLOW_EMBEDDING: "true"
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_USERS_DEFAULT_THEME: light
+    volumes:
+      - constrsw-grafana-data:/var/lib/grafana
+      - ./infrastructure/dev.local/services/grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./infrastructure/dev.local/services/grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./infrastructure/dev.local/services/grafana/dashboards:/etc/grafana/dashboards:ro
+    networks:
+      - constrsw
+    ports:
+      - ${GRAFANA_EXTERNAL_PORT:-3000}:3000
+    depends_on:
+      - prometheus
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:3000/grafana/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
     restart: always
 
   # Keycloak
@@ -687,6 +726,8 @@ services:
         condition: service_healthy
       bff:
         condition: service_healthy
+      grafana:
+        condition: service_started
     healthcheck:
       test:
         [

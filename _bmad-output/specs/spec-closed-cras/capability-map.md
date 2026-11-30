@@ -1,6 +1,6 @@
 # Capability map — CAP ↔ FR ↔ AD ↔ UX
 
-Traceability do kernel SPEC para PRD, Architecture Spine e EXPERIENCE **2026-11-23**. IDs CAP são estáveis; não renumerar. IDs de superfície UX canônicos = companion EXPERIENCE (UX-LOGIN, UX-HOME, UX-EMPLOYEES…UX-CLASS-*).
+Traceability do kernel SPEC para PRD, Architecture Spine e EXPERIENCE **2026-11-23**. IDs CAP são estáveis; não renumerar. IDs de tela UX canônicos = companion EXPERIENCE (UX-LOGIN, UX-HOME, UX-EMPLOYEES…UX-CLASS-*).
 
 ## Matriz
 
@@ -40,9 +40,9 @@ Traceability do kernel SPEC para PRD, Architecture Spine e EXPERIENCE **2026-11-
 | Seed/fixtures | Constraints; CAP-3 | AD-12 |
 | Observabilidade | Constraints envelope | AD-7 |
 
-## Superfícies UX (inventário EXPERIENCE 2026-11-23)
+## Telas UX (inventário EXPERIENCE 2026-11-23)
 
-| Superfície | CAP primário | Dono (OQ-1 fechada) | Notas |
+| Tela | CAP primário | Dono (OQ-1 fechada) | Notas |
 | --- | --- | --- | --- |
 | UX-LOGIN | CAP-11, CAP-12 | Prof. Arruda | Shell — login |
 | UX-HOME | CAP-12 | Prof. Arruda | Shell + menu domínio |
@@ -64,7 +64,7 @@ Composição Figma: [Closed CRAS frontend PUCRS](https://www.figma.com/design/FT
 
 ## Ponte legada UX-S* → EXPERIENCE (somente rastreio UJ)
 
-| Legado (PRD / SPEC antigo) | Superfície vigente |
+| Legado (PRD / SPEC antigo) | Tela vigente |
 | --- | --- |
 | UX-S1 | UX-EMPLOYEES |
 | UX-S2 | UX-PROFESSORS |

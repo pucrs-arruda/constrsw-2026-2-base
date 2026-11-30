@@ -45,7 +45,7 @@ companions: []
 
 # Architecture Spine — Closed CRAS
 
-Invariantes para nove grupos + agentes SDD implementarem em paralelo sem divergir em contrato, identidade, BFF, stores ou frontend. Glossário e UJs não se relitam aqui; donos de superfície UX = OQ-1 fechada (mapa em `spec-frontend/ownership.md` / `capability-map.md`). Overrides **OV-1…OV-10** (2026-10-14) emendam plataforma; **OV-11** (2026-11-24) alinha FE/BFF paths, composição FR-19/31, Student UI (OQ-PRD-1) e tokens DESIGN 2026-11-23. Onde OV-11 e texto legado de AD conflitarem, **OV-11 vence**.
+Invariantes para nove grupos + agentes SDD implementarem em paralelo sem divergir em contrato, identidade, BFF, stores ou frontend. Glossário e UJs não se relitam aqui; donos de tela UX = OQ-1 fechada (mapa em `spec-frontend/ownership.md` / `capability-map.md`). Overrides **OV-1…OV-10** (2026-10-14) emendam plataforma; **OV-11** (2026-11-24) alinha FE/BFF paths, composição FR-19/31, Student UI (OQ-PRD-1) e tokens DESIGN 2026-11-23. Onde OV-11 e texto legado de AD conflitarem, **OV-11 vence**.
 
 ## Design Paradigm
 
@@ -57,7 +57,7 @@ Invariantes para nove grupos + agentes SDD implementarem em paralelo sem divergi
 | Contextos (9) | `backend/<contexto>` | persistir o próprio par 1–N; resource-server; linguagem/store poliglotas | copiar cadastro alheio; CORS de SPA; embutir join de tela no agregado |
 | Catálogo oauth | `backend/oauth` | realm, faixas, papéis/escopos, fragmento OpenAPI, adapters de referência | dono exclusivo de grupo; única linguagem obrigatória |
 | BFF | `backend/bff` | login de browser, cookie, proxy + read-models de composição, rotas por módulo | dono de agregado; recalcular `salaEfetivaId`; motor de regra negocial; vazar roster em reserva |
-| UI | `frontend` | superfícies UX-*; tokens de `DESIGN.md` sobre Material | join de nove OpenAPIs; adapter JS ao IdP |
+| UI | `frontend` | telas UX-*; tokens de `DESIGN.md` sobre Material | join de nove OpenAPIs; adapter JS ao IdP |
 
 ## Invariants & Rules
 
@@ -185,9 +185,9 @@ flowchart TB
 
 ### AD-8 — UI web única Angular + Material [ADOPTED] *(emended OV-11)*
 
-- **Binds:** FR-28, UX-LOGIN, UX-HOME, superfícies EXPERIENCE (UX-EMPLOYEES…UX-STUDENT-READ), `DESIGN.md` **2026-11-23**, `EXPERIENCE.md` **2026-11-23**, OV-6, OV-11, CAP-12
+- **Binds:** FR-28, UX-LOGIN, UX-HOME, telas EXPERIENCE (UX-EMPLOYEES…UX-STUDENT-READ), `DESIGN.md` **2026-11-23**, `EXPERIENCE.md` **2026-11-23**, OV-6, OV-11, CAP-12
 - **Prevents:** quatro SPAs; SPA por papel; tema Material default sem tokens; React/Vite/TanStack como stack UI; seletor de microsserviço; um grupo implementando UX de outro serviço; `keycloak-js`; frontend desktop-only (sem gate responsivo)
-- **Rule:** um app Angular **22.x** SPA + Angular Material M3 (sem SSR competindo com o BFF). `src/shell` = UX-LOGIN, UX-HOME, `app-shell` e nav — **Prof. Arruda**. UX-EMPLOYEES também **Prof. Arruda**. Demais superfícies: cada grupo implementa a UX do **próprio** serviço (OQ-1 fechada; mapa em `spec-frontend/ownership.md` / `capability-map.md` / `epics.md`). Dados só via BFF. Tokens de `DESIGN.md` **2026-11-23** prevalecem (primary `#0066B3`; sky `#6DCDF6` semântico sala efetiva; navy `#0A2540`; gold `#C5A06C`; error `#B1101A`; tipografia conforme DESIGN; v1 light-only). **OV-11 / OQ-PRD-1:** UX-STUDENTS inclui **cadastro** de Student na UI; UX-CLASS-ENROLLMENTS associa existentes. **Gate responsivo (CAP-12):** toda superfície passa compact 360 / medium 768 / expanded 1280. Sessão ausente/expirada ou logout → UX-LOGIN. Credencial recusada: banner no `login-panel`. BFF/IdP/domínio crítico down: banner (AD-10). Até OQ-3 fechar, LessonTopic exige pelo menos um de `syllabusItemId` ou enunciado extra.
+- **Rule:** um app Angular **22.x** SPA + Angular Material M3 (sem SSR competindo com o BFF). `src/shell` = UX-LOGIN, UX-HOME, `app-shell` e nav — **Prof. Arruda**. UX-EMPLOYEES também **Prof. Arruda**. Demais telas: cada grupo implementa a UX do **próprio** serviço (OQ-1 fechada; mapa em `spec-frontend/ownership.md` / `capability-map.md` / `epics.md`). Dados só via BFF. Tokens de `DESIGN.md` **2026-11-23** prevalecem (primary `#0066B3`; sky `#6DCDF6` semântico sala efetiva; navy `#0A2540`; gold `#C5A06C`; error `#B1101A`; tipografia conforme DESIGN; v1 light-only). **OV-11 / OQ-PRD-1:** UX-STUDENTS inclui **cadastro** de Student na UI; UX-CLASS-ENROLLMENTS associa existentes. **Gate responsivo (CAP-12):** toda tela passa compact 360 / medium 768 / expanded 1280. Sessão ausente/expirada ou logout → UX-LOGIN. Credencial recusada: banner no `login-panel`. BFF/IdP/domínio crítico down: banner (AD-10). Até OQ-3 fechar, LessonTopic exige pelo menos um de `syllabusItemId` ou enunciado extra.
 
 > **Autoridade UX:** somente `ux-designs/ux-constrsw-2026-2-2026-11-23/` é canônica (pasta 2026-08-24 removida 2026-11-24).
 
@@ -376,13 +376,13 @@ sequenceDiagram
 | FR-25 contract-first | `openapi/openapi.yaml` por contexto | AD-2, AD-3, AD-11 |
 | FR-26, FR-29 ocupação data+faixa | BFF ocupacao → UX-OCCUPANCY | AD-5, AD-6, OV-11 |
 | FR-27 gateway identidade | oauth + BFF login + resource-server nos 9 | AD-4 |
-| FR-28 UX do próprio serviço | `frontend` superfícies; OQ-1 fechada | AD-8, OV-11 |
+| FR-28 UX do próprio serviço | `frontend` telas; OQ-1 fechada | AD-8, OV-11 |
 | FR-31 plano + roster | UX-PROFESSOR-VIEW composição cliente | AD-6, OV-11 |
 | NFR-LGPD-1–4 | BFF recortes + sem CPF v1 | AD-6, AD-12 |
 | NFR-CTR-1–4 | direção AD-1; faixas AD-2 | AD-1, AD-2 |
 | NFR-Q-1, NFR-Q-2 | compose + observabilidade; sem sensor | AD-7, AD-10 |
 | UX-LOGIN, UX-HOME, UX-EMPLOYEES | `frontend` shell + employees — Prof. Arruda | AD-4, AD-8 |
-| Demais superfícies EXPERIENCE | `frontend` — grupo do próprio serviço (OQ-1) | AD-8, OV-11 |
+| Demais telas EXPERIENCE | `frontend` — grupo do próprio serviço (OQ-1) | AD-8, OV-11 |
 | Resilience / métricas / seed / testes | todos os serviços | AD-10, AD-11, AD-12, AD-7 |
 
 
@@ -395,13 +395,13 @@ Emenda AD-1, AD-6, AD-8, AD-9, AD-12 e o mapa de capabilities. Fontes: SPEC CAP-
 2. **Generate Lessons:** path público BFF/FE = `POST /api/v1/lessons/generate`; `/v1/lessons/gerar` superseded para UI/OpenAPI BFF.
 3. **FR-19 / FR-31:** composição **cliente** sobre proxies BFF; sem read-model BFF dedicado.
 4. **Tokens / UX canônica:** somente `ux-designs/ux-constrsw-2026-2-2026-11-23/` (pasta 08-24 removida). Primary `#0066B3` e demais tokens DESIGN.md.
-5. **Responsivo:** gate CAP-12 obrigatório (360 / 768 / 1280) em toda superfície FE.
+5. **Responsivo:** gate CAP-12 obrigatório (360 / 768 / 1280) em toda tela FE.
 6. **OQ-1 fechada:** Prof. Arruda → UX-LOGIN, UX-HOME, UX-EMPLOYEES; cada grupo → UX do próprio serviço. Mapa: `spec-frontend/ownership.md`, `capability-map.md`, Épicos 0–8 em `epics.md`.
 
 ## Deferred
 
 - **OQ-PRD-1** ~~aberta~~ **fechada 2026-11-24 (PM):** Student UI create conforme epics/SPEC (OV-11).
-- ~~**OQ-1** emparelhamento grupo ↔ superfície~~ **Fechada (2026-11-24):** Prof. Arruda → UX-LOGIN, UX-HOME, UX-EMPLOYEES; cada grupo → UX do próprio serviço. Mapa: `spec-frontend/ownership.md` / `capability-map.md` / EXPERIENCE.
+- ~~**OQ-1** emparelhamento grupo ↔ tela~~ **Fechada (2026-11-24):** Prof. Arruda → UX-LOGIN, UX-HOME, UX-EMPLOYEES; cada grupo → UX do próprio serviço. Mapa: `spec-frontend/ownership.md` / `capability-map.md` / EXPERIENCE.
 - **OQ-3** enunciado vs `syllabusItemId` obrigatório — grupo `lessons`. Default na AD-8 até fechar.
 - **OQ-ARCH-1** qual contexto usa Mongo vs PG no cold-start — escolha por grupo no README do submódulo; compose sempre sobe ambos. `[ASSUMPTION]` até o bootstrap fixar defaults de lab.
 - **OQ-ARCH-2** enriquecimento de display name Employee na vista Professor — default BFF (visualização).

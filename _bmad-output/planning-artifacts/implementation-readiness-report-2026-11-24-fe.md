@@ -52,7 +52,7 @@ filesIncluded:
 
 ### Functional Requirements
 
-FE-CAP-1 … FE-CAP-6 + FR-SURF-* (15 superfícies) + FR-UI-T3/NAV/REFS — conforme inventory em `epics.md`.
+FE-CAP-1 … FE-CAP-6 + FR-SURF-* (15 telas) + FR-UI-T3/NAV/REFS — conforme inventory em `epics.md`.
 
 **Total FRs inventariados no CE:** 6 FE-CAP + 15 FR-SURF + 3 FR-UI = **24**
 
@@ -77,7 +77,7 @@ SPEC-frontend + companions + épicos reescritos formam contrato FE implementáve
 | FE-CAP-5 | Epics 1–3 (classes→lessons→reservations) | ✓ Covered |
 | FE-CAP-6 | Epic 0 ownership/employees + Refs em todas | ✓ Covered |
 
-### Superfícies (15/15)
+### Telas (15/15)
 
 | UX-* | Story dona | Owner |
 |---|---|---|
@@ -100,7 +100,7 @@ SPEC-frontend + companions + épicos reescritos formam contrato FE implementáve
 ### Coverage Statistics
 
 - FE-CAP covered: **6/6 (100%)**
-- Superfícies com story: **15/15 (100%)**
+- Telas com story: **15/15 (100%)**
 - Stories com `Refs:`: **41/41 (100%)**
 - Partição cruzada em títulos/owners: **0**
 
@@ -143,7 +143,7 @@ Nenhuma. Soft deps Epic 1→2→3 documentadas; Epics 4–8 independentes após 
 
 ### Best Practices Checklist
 
-- [x] Epics deliver user value (por dono/superfície)
+- [x] Epics deliver user value (por dono/tela)
 - [x] Epic independence (com soft deps documentadas)
 - [x] Stories sized for single agent
 - [x] No forward deps within epic

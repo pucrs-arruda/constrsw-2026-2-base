@@ -16,7 +16,7 @@ out_of_scope:
 
 # Reconcile UX — Closed CRAS spine
 
-Comparação de `DESIGN.md` + `EXPERIENCE.md` contra `ARCHITECTURE-SPINE.md`. Spine **não** alterada. Tokens visuais e telas **não** relitigados. Foco: restrições silenciosas de experiência (auth UX, refusal banners, superfícies LGPD, shell, zero seletor de microsserviço, login via gateway) e falhas/contradições com **AD-4 / AD-6 / AD-8**.
+Comparação de `DESIGN.md` + `EXPERIENCE.md` contra `ARCHITECTURE-SPINE.md`. Spine **não** alterada. Tokens visuais e telas **não** relitigados. Foco: restrições silenciosas de experiência (auth UX, refusal banners, telas LGPD, shell, zero seletor de microsserviço, login via gateway) e falhas/contradições com **AD-4 / AD-6 / AD-8**.
 
 ## Veredito
 
@@ -38,7 +38,7 @@ Disposição sugerida (para o autor da spine, não feita aqui): **autofix** nos 
 | Sem tela de alta de Student | AD-8 Prevents; convenção Student | Aterrissou |
 | Recusa de invariante → `{components.refusal-banner}`; UI não decide colisão | **AD-2** (não AD-8): `code` = FR → `refusal-banner`; diagrama de sequência | Aterrissou no AD de contrato; AD-8 não cita o componente (F2 residual) |
 | Accent só sala efetiva divergente; v1 light-only; IBM Plex | AD-8 `tokens.css` reproduz DESIGN.md | Fora de escopo deste reconcile (token) |
-| OQ-1 aberto; UX-S3 e UX-S7 são uma superfície cada | Deferred OQ-1; seed `ux-s1`…`ux-s9` | Aterrissou |
+| OQ-1 aberto; UX-S3 e UX-S7 são uma tela cada | Deferred OQ-1; seed `ux-s1`…`ux-s9` | Aterrissou |
 
 ## Findings
 
@@ -57,13 +57,13 @@ Disposição sugerida (para o autor da spine, não feita aqui): **autofix** nos 
 ### F2 — Alto. Shell UX = chrome em todas as autenticadas; AD-8 reduz `src/shell` a duas páginas
 
 - **UX (DESIGN app-shell / role-nav; EXPERIENCE Component Patterns):** `{components.app-shell}` em **todas** as autenticadas: barra (produto **Closed CRAS** + papel + identidade) + `{components.role-nav}` só com destinos do papel. Itens de outro papel **não existem no DOM visível** (não ficam “desabilitados”). Logout → UX-LOGIN. Sem menu de serviços. Sem atalho que troque de papel.
-- **AD-8 Rule / Structural Seed:** `src/shell` = **UX-LOGIN + UX-HOME**. Superfícies exclusivas em `src/surfaces/ux-s1`…`ux-s9`. Prevents seletor de microsserviço e quatro SPAs — **não** amarra que S1–S9 **consomem** o chrome compartilhado, nem a regra de DOM da `role-nav`.
+- **AD-8 Rule / Structural Seed:** `src/shell` = **UX-LOGIN + UX-HOME**. Telas exclusivas em `src/surfaces/ux-s1`…`ux-s9`. Prevents seletor de microsserviço e quatro SPAs — **não** amarra que S1–S9 **consomem** o chrome compartilhado, nem a regra de DOM da `role-nav`.
 
-Nove donos de UX-S* (OQ-1) podem cada um desenhar header/nav próprios, listar as onze superfícies “disabled”, ou expor troca de papel. Isso reintroduz seletor-de-serviço por outro nome e quebra a partição “LOGIN/HOME compartilhadas, S* exclusivas”.
+Nove donos de UX-S* (OQ-1) podem cada um desenhar header/nav próprios, listar as onze telas “disabled”, ou expor troca de papel. Isso reintroduz seletor-de-serviço por outro nome e quebra a partição “LOGIN/HOME compartilhadas, S* exclusivas”.
 
 **AD-8** é o AD que deveria fechar isso. AD-6 não fala de chrome.
 
-**Disposição:** autofix na Rule de AD-8: shell = LOGIN + HOME **+** `app-shell`/`role-nav` obrigatórios nas autenticadas; nav = só papel corrente; superfícies não reimplementam chrome.
+**Disposição:** autofix na Rule de AD-8: shell = LOGIN + HOME **+** `app-shell`/`role-nav` obrigatórios nas autenticadas; nav = só papel corrente; telas não reimplementam chrome.
 
 ### F3 — Alto. Auth UX (sessão, recusa, IdP/BFF down, 403) não entrou em AD-4 nem AD-8
 
@@ -72,7 +72,7 @@ EXPERIENCE **State Patterns** (Foundation + login-panel) que a spine não amarra
 | Estado UX | Tratamento EXPERIENCE | Spine |
 |---|---|---|
 | Credencial recusada | Banner **no** `{components.login-panel}`; **não enumera** se o id/conta existe | AD-4 assume ROPC para o banner no painel; **não** bind de não-enumeração |
-| Gateway/IdP indisponível | Banner: “Identidade indisponível. A UI não fala com o IdP direto.” Sem fallback de adaptador | AD-4 Prevents adapter; **não** o estado de superfície |
+| Gateway/IdP indisponível | Banner: “Identidade indisponível. A UI não fala com o IdP direto.” Sem fallback de adaptador | AD-4 Prevents adapter; **não** o estado de tela |
 | BFF indisponível | Banner de página; jornada ilegível; **sem join local** de APIs | AD-6 Prevents join/CORS (o fallback ruim); **não** o banner |
 | Sessão ausente / expirada | Redirect UX-LOGIN; **volta à URL pedida** se o papel puder | Ausente |
 | Logout | Volta a UX-LOGIN | Ausente |
@@ -81,13 +81,13 @@ EXPERIENCE **State Patterns** (Foundation + login-panel) que a spine não amarra
 
 AD-4 cobre o **mecanismo** (BFF `POST /v1/auth/login`, cookie httpOnly, UI sem URL Keycloak). AD-8 cobre pastas e tokens. Os estados acima são o que impede dois grupos no shell compartilhado de: toast “user not found”, redirect ao Keycloak quando o BFF cai, 403 `employees`, PWA com fila local, ou login sem return-to.
 
-**AD-4** deveria bindar os estados de UX-LOGIN + cookie/sessão. **AD-8** deveria bindar redirect de papel e chrome pós-login (nome + papel). Hoje AD-4 exige `GET /v1/identidade/me` **em cada um dos nove** e não diz qual read-model alimenta a barra do shell — cada superfície pode escolher um `/me` de contexto e furar AD-6 (join).
+**AD-4** deveria bindar os estados de UX-LOGIN + cookie/sessão. **AD-8** deveria bindar redirect de papel e chrome pós-login (nome + papel). Hoje AD-4 exige `GET /v1/identidade/me` **em cada um dos nove** e não diz qual read-model alimenta a barra do shell — cada tela pode escolher um `/me` de contexto e furar AD-6 (join).
 
 **Disposição:** autofix — AD-4: login-panel = só BFF; falha de credencial sem enumeração; IdP down sem adapter; sessão/logout. AD-8 ou AD-6: identidade de chrome via **um** read-model BFF (não nove `/me` no browser). Redirect de papel ≠ 403 de serviço.
 
-### F4 — Alto. LGPD de superfície: mapa cita NFR-LGPD-1–4; AD-6 só fecha 2 (parcial) e 3
+### F4 — Alto. LGPD de tela: mapa cita NFR-LGPD-1–4; AD-6 só fecha 2 (parcial) e 3
 
-- **UX (EXPERIENCE Superfícies e LGPD + State Patterns):**
+- **UX (EXPERIENCE Telas e LGPD + State Patterns):**
   - **NFR-LGPD-2:** Lesson + Student nomeado = localização. UX-S9 ao próprio Student. S4 ocupação **não** nominativa. Professor lê roster **só** em UX-S8 e **só** da Class **atribuída**; Class alheia **não aparece**.
   - **NFR-LGPD-3:** UX-S7 não lista roster. Aterrissou em AD-6.
   - **NFR-LGPD-4:** desativar/esconder na UI **não apaga** `id` canônico “para limpar a tela”.
@@ -115,7 +115,7 @@ Não é drop do anti-adapter. É contradição **de nomeação** entre UX/PRD (�
 
 ## Findings menores (cauda)
 
-- **M1 (médio/baixo).** AD-8 não internaliza `{components.refusal-banner}` (`role="alert"`, substitui sucesso, formulário retido, sem toast “Oops”). O mapeamento `code`→banner está em **AD-2**. Dono de superfície que ler só AD-8 + tokens pode usar toast. Autofix: uma linha em AD-8 apontando AD-2, sem copiar microcopy.
+- **M1 (médio/baixo).** AD-8 não internaliza `{components.refusal-banner}` (`role="alert"`, substitui sucesso, formulário retido, sem toast “Oops”). O mapeamento `code`→banner está em **AD-2**. Dono de tela que ler só AD-8 + tokens pode usar toast. Autofix: uma linha em AD-8 apontando AD-2, sem copiar microcopy.
 - **M2 (baixo).** Distinção S4 ocupado (célula muted) vs S6/S7 recusa (banner destructive) é comportamento EXPERIENCE; cor é token (fora de escopo). AD-5+AD-2 já separam read-model vs 409. Não precisa relitigar.
 - **M3 (baixo).** Desktop-first; cadastro/grade não são recorte de telefone; S9 cabe em viewport estreita. Form-factor silencioso; dois grupos podem PWA-mobile S1. Opcional em AD-8; não bloquear.
 - **M4 (info).** Chrome “Closed CRAS” (DESIGN Don’t: Malha, SIG*, marca PUCRS) não está na Rule de AD-8. Quase marca/token; citar só se F2 for reescrito.
