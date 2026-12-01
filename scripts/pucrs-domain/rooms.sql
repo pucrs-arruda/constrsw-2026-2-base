@@ -1,0 +1,31 @@
+-- Salas do campus Porto Alegre. id_resource é o recurso do serviço resources.
+BEGIN;
+
+TRUNCATE TABLE accessibility_features, room_resources, rooms CASCADE;
+
+INSERT INTO rooms (id_room, code, name, building, capacity, active, enabled) VALUES
+  ('09111111-1111-4111-8111-111111111101', '32-201', 'Laboratório de Engenharia de Software', 'Prédio 32', 36, TRUE, TRUE),
+  ('09111111-1111-4111-8111-111111111102', '32-204', 'Sala de aula 204', 'Prédio 32', 48, TRUE, TRUE),
+  ('09111111-1111-4111-8111-111111111103', '32-301', 'Auditório da Politécnica', 'Prédio 32', 90, TRUE, TRUE),
+  ('09111111-1111-4111-8111-111111111104', '30-105', 'Laboratório de Banco de Dados', 'Prédio 30', 30, TRUE, TRUE),
+  ('09111111-1111-4111-8111-111111111105', '40-102', 'Sala de estudo em grupo', 'Prédio 40', 12, TRUE, TRUE);
+
+INSERT INTO room_resources (id_resource, id_room) VALUES
+  ('0b111111-1111-4111-8111-111111111101', '09111111-1111-4111-8111-111111111101'),
+  ('0b111111-1111-4111-8111-111111111102', '09111111-1111-4111-8111-111111111101'),
+  ('0b111111-1111-4111-8111-111111111106', '09111111-1111-4111-8111-111111111101'),
+  ('0b111111-1111-4111-8111-111111111103', '09111111-1111-4111-8111-111111111102'),
+  ('0b111111-1111-4111-8111-111111111107', '09111111-1111-4111-8111-111111111102'),
+  ('0b111111-1111-4111-8111-111111111104', '09111111-1111-4111-8111-111111111103'),
+  ('0b111111-1111-4111-8111-111111111105', '09111111-1111-4111-8111-111111111104');
+
+INSERT INTO accessibility_features (id_accessibility_feature, id_room, code, description, present, enabled) VALUES
+  ('0a111111-1111-4111-8111-111111111101', '09111111-1111-4111-8111-111111111101', 'RAMP', 'Rampa de acesso na entrada do laboratório 32-201', TRUE, TRUE),
+  ('0a111111-1111-4111-8111-111111111102', '09111111-1111-4111-8111-111111111101', 'TACTILE_FLOOR', 'Piso tátil do corredor do prédio 32 até a porta do laboratório', TRUE, TRUE),
+  ('0a111111-1111-4111-8111-111111111103', '09111111-1111-4111-8111-111111111102', 'ACCESSIBLE_DESK', 'Carteira acessível na primeira fila da sala 32-204', TRUE, TRUE),
+  ('0a111111-1111-4111-8111-111111111104', '09111111-1111-4111-8111-111111111103', 'HEARING_LOOP', 'Laço magnético no auditório da Politécnica', TRUE, TRUE),
+  ('0a111111-1111-4111-8111-111111111105', '09111111-1111-4111-8111-111111111103', 'WHEELCHAIR_SPACE', 'Espaço para cadeira de rodas nas laterais do auditório', TRUE, TRUE),
+  ('0a111111-1111-4111-8111-111111111106', '09111111-1111-4111-8111-111111111104', 'ELEVATOR', 'Acesso ao laboratório 30-105 pelo elevador do prédio 30', TRUE, TRUE),
+  ('0a111111-1111-4111-8111-111111111107', '09111111-1111-4111-8111-111111111105', 'TACTILE_FLOOR', 'Piso tátil da Biblioteca Irmão José Otão até a sala 40-102', TRUE, TRUE);
+
+COMMIT;
