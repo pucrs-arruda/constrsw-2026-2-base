@@ -125,9 +125,9 @@ data "aws_iam_policy_document" "github_plan" {
     }
 
     condition {
-      test     = "StringLike"
+      test     = "StringEquals"
       variable = "${local.oidc_host}:sub"
-      values   = ["repo:${var.github_repository}:pull_request"]
+      values   = ["repo:pucrs-arruda@137438997/constrsw-2026-2-base@1330294432:pull_request"]
     }
 
     condition {
@@ -174,7 +174,7 @@ data "aws_iam_policy_document" "github_apply" {
     condition {
       test     = "StringEquals"
       variable = "${local.oidc_host}:sub"
-      values   = ["repo:${var.github_repository}:ref:refs/heads/main"]
+      values   = ["repo:pucrs-arruda@137438997/constrsw-2026-2-base@1330294432:environment:${var.github_environment}"]
     }
 
     condition {
@@ -221,7 +221,7 @@ data "aws_iam_policy_document" "github_deploy" {
     condition {
       test     = "StringEquals"
       variable = "${local.oidc_host}:sub"
-      values   = ["repo:${var.github_repository}:ref:refs/heads/main"]
+      values   = ["repo:pucrs-arruda@137438997/constrsw-2026-2-base@1330294432:environment:${var.github_environment}"]
     }
 
     condition {

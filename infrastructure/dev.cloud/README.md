@@ -28,7 +28,7 @@ Anote os outputs e grave-os como **variables** do repositório (não como secret
 O apply cria três papéis com `sts:AssumeRoleWithWebIdentity`, `aud` `sts.amazonaws.com` e `sub` restrito a `pucrs-arruda/constrsw-2026-2-base`:
 
 - `constrsw-dev-terraform-plan` — leitura e lock do state. O token de pull request não traz `environment` nem `refs/heads/main`; o subject fica `repo:...:pull_request` e o workflow só dispara para PRs com base `main`.
-- `constrsw-dev-terraform-apply` — apply. O subject padrão do GitHub é `repo:...:ref:refs/heads/main`. O token também precisa do claim `environment` `dev.cloud`.
+- `constrsw-dev-terraform-apply` — apply. O subject desta organização inclui os IDs da organização e do repositório e termina em `environment:dev.cloud`. O token também precisa do claim `ref` `refs/heads/main`.
 - `constrsw-dev-deploy` — push no ECR, rollout no namespace `constrsw` e publicação do SPA no bucket `constrsw-dev-spa-<conta>`. Mesma restrição de environment, subject e branch.
 
 ## GitHub

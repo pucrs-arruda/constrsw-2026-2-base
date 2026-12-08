@@ -136,14 +136,6 @@ jobs:
           test -n "${{ vars.TF_STATE_BUCKET }}"
           test -n "${{ vars.TF_STATE_KMS_KEY_ID }}"
 
-      - name: Inspecionar claims do OIDC
-        run: |
-          set -euo pipefail
-          token="$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" | jq -r .value)"
-          payload="$(printf '%s' "$token" | cut -d. -f2)"
-          pad=$(( (4 - ${#payload} % 4) % 4 ))
-          printf '%s' "$payload$(printf '=%.0s' $(seq 1 $pad))" | base64 -d | jq '{sub,aud,ref,environment,repository,job_workflow_ref,workflow_ref}'
-
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/constrsw-dev-terraform-apply
