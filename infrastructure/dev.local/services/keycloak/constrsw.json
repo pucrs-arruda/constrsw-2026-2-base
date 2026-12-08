@@ -634,6 +634,21 @@
 			]
 		},
 		{
+			"id": "4a8f1c33-9e2b-4d76-8c15-0b6e7f2a1d44",
+			"username": "service-account-oauth-admin",
+			"emailVerified": false,
+			"enabled": true,
+			"serviceAccountClientId": "oauth-admin",
+			"disableableCredentialTypes": [],
+			"requiredActions": [],
+			"realmRoles": ["default-roles-construcao-sw"],
+			"clientRoles": {
+				"realm-management": ["manage-users", "query-users", "view-users", "view-realm"]
+			},
+			"notBefore": 0,
+			"groups": []
+		},
+		{
 			"id": "2db9407c-baa2-4c50-bb01-b90ac89e1d71",
 			"username": "admin@pucrs.br",
 			"firstName": "",
@@ -1435,6 +1450,26 @@
 				"offline_access",
 				"microprofile-jwt"
 			]
+		},
+		{
+			"id": "7c4e9a12-3b6d-4f85-9e20-1a8d5c6b7e90",
+			"clientId": "oauth-admin",
+			"name": "oauth-admin",
+			"enabled": true,
+			"clientAuthenticatorType": "client-secret",
+			"secret": "BNlaG4sKKinsQMJ24oz8OK-eBEe8VrauLnsVKM29AwA",
+			"redirectUris": [],
+			"webOrigins": [],
+			"bearerOnly": false,
+			"consentRequired": false,
+			"standardFlowEnabled": false,
+			"implicitFlowEnabled": false,
+			"directAccessGrantsEnabled": false,
+			"serviceAccountsEnabled": true,
+			"publicClient": false,
+			"protocol": "openid-connect",
+			"fullScopeAllowed": true,
+			"defaultClientScopes": ["web-origins", "acr", "roles", "profile", "email"]
 		}
 	],
 	"clientScopes": [
