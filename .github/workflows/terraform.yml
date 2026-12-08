@@ -39,8 +39,6 @@ jobs:
         working-directory: infrastructure/dev.cloud/envs/dev
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: recursive
 
       - uses: hashicorp/setup-terraform@v3
         with:
@@ -125,8 +123,6 @@ jobs:
         working-directory: infrastructure/dev.cloud/envs/dev
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: recursive
 
       - uses: hashicorp/setup-terraform@v3
         with:

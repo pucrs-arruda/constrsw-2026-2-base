@@ -23,7 +23,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          submodules: recursive
 
       - id: filter
         shell: bash
@@ -92,7 +91,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: recursive
+          token: ${{ secrets.SUBMODULE_READ_TOKEN }}
+
+      - name: Checkout do serviço
+        shell: bash
+        env:
+          CONTEXT: ${{ matrix.context }}
+        run: |
+          set -euo pipefail
+          if git config -f .gitmodules --get-regexp '^submodule\..*\.path$' | awk '{print $2}' | grep -qx "$CONTEXT"; then
+            git submodule update --init -- "$CONTEXT"
+          fi
 
       - name: Conferir variables do GitHub
         run: |
@@ -160,7 +169,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: recursive
+          token: ${{ secrets.SUBMODULE_READ_TOKEN }}
+
+      - name: Checkout do frontend
+        run: git submodule update --init -- frontend
 
       - name: Conferir variables do GitHub
         run: |
