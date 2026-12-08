@@ -293,6 +293,7 @@ data "aws_iam_policy_document" "apply_permissions" {
       "aps:*",
       "cloudfront:*",
       "cloudwatch:*",
+      "cognito-idp:*",
       "docdb:*",
       "ec2:*",
       "ecr:*",
