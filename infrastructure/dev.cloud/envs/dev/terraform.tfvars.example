@@ -1,0 +1,4 @@
+aws_region            = "us-east-2"
+kubernetes_version    = "1.35"
+aurora_engine_version = "16.8"
+cloudfront_domain     = ""

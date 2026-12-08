@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: constrsw
+  labels:
+    kubernetes.io/metadata.name: constrsw
+    app.kubernetes.io/part-of: constrsw
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: observability
+  labels:
+    kubernetes.io/metadata.name: observability
+    app.kubernetes.io/part-of: constrsw

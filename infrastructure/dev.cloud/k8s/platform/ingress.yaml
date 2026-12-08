@@ -1,0 +1,72 @@
+apiVersion: eks.amazonaws.com/v1
+kind: IngressClassParams
+metadata:
+  name: constrsw
+spec:
+  scheme: internet-facing
+  loadBalancerName: constrsw-dev
+  group:
+    name: constrsw
+  subnets:
+    matchTags:
+      - key: kubernetes.io/role/elb
+        values: ["1"]
+---
+apiVersion: networking.k8s.io/v1
+kind: IngressClass
+metadata:
+  name: constrsw
+spec:
+  controller: eks.amazonaws.com/alb
+  parameters:
+    apiGroup: eks.amazonaws.com
+    kind: IngressClassParams
+    name: constrsw
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: oauth
+  namespace: constrsw
+  annotations:
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/healthcheck-path: /health
+    alb.ingress.kubernetes.io/success-codes: "200"
+    alb.ingress.kubernetes.io/conditions.oauth: >
+      [{"field":"http-header","httpHeaderConfig":{"httpHeaderName":"X-Constrsw-Route","values":["oauth"]}}]
+spec:
+  ingressClassName: constrsw
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: oauth
+                port:
+                  number: 8088
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: api
+  namespace: constrsw
+  annotations:
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/healthcheck-path: /health
+    alb.ingress.kubernetes.io/success-codes: "200"
+    alb.ingress.kubernetes.io/conditions.api: >
+      [{"field":"http-header","httpHeaderConfig":{"httpHeaderName":"X-Constrsw-Route","values":["bff"]}}]
+spec:
+  ingressClassName: constrsw
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: api
+                port:
+                  number: 3001

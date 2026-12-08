@@ -1,0 +1,12 @@
+.terraform/
+.build/
+*.tfplan
+*.tfstate
+*.tfstate.*
+*.zip
+tfplan
+tfplan.txt
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json

@@ -1,0 +1,220 @@
+name: services
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: constrsw-dev-cloud-services-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.filter.outputs.run }}
+      services: ${{ steps.filter.outputs.services }}
+      frontend: ${{ steps.filter.outputs.frontend }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: recursive
+
+      - id: filter
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, subprocess
+          before = os.environ["BEFORE"]
+          sha = os.environ["SHA"]
+          services = [
+              {"name": "oauth", "context": "backend/oauth", "image": "constrsw/oauth", "deployment": "oauth", "container": "oauth", "manifest": "infrastructure/dev.cloud/k8s/services/oauth.yaml", "paths": ["backend/oauth", "infrastructure/dev.cloud/k8s/services/oauth.yaml"]},
+              {"name": "bff", "context": "backend/bff", "image": "constrsw/api", "deployment": "api", "container": "api", "manifest": "infrastructure/dev.cloud/k8s/services/api.yaml", "paths": ["backend/bff", "infrastructure/dev.cloud/k8s/services/api.yaml"]},
+              {"name": "employees", "context": "backend/employees", "image": "constrsw/employees", "deployment": "employees", "container": "employees", "manifest": "infrastructure/dev.cloud/k8s/services/employees.yaml", "paths": ["backend/employees", "infrastructure/dev.cloud/k8s/services/employees.yaml"]},
+              {"name": "classes", "context": "backend/classes", "image": "constrsw/classes", "deployment": "classes", "container": "classes", "manifest": "infrastructure/dev.cloud/k8s/services/classes.yaml", "paths": ["backend/classes", "infrastructure/dev.cloud/k8s/services/classes.yaml"]},
+              {"name": "courses", "context": "backend/courses", "image": "constrsw/courses", "deployment": "courses", "container": "courses", "manifest": "infrastructure/dev.cloud/k8s/services/courses.yaml", "paths": ["backend/courses", "infrastructure/dev.cloud/k8s/services/courses.yaml"]},
+              {"name": "lessons", "context": "backend/lessons", "image": "constrsw/lessons", "deployment": "lessons", "container": "lessons", "manifest": "infrastructure/dev.cloud/k8s/services/lessons.yaml", "paths": ["backend/lessons", "infrastructure/dev.cloud/k8s/services/lessons.yaml"]},
+              {"name": "professors", "context": "backend/professors", "image": "constrsw/professors", "deployment": "professors", "container": "professors", "manifest": "infrastructure/dev.cloud/k8s/services/professors.yaml", "paths": ["backend/professors", "infrastructure/dev.cloud/k8s/services/professors.yaml"]},
+              {"name": "reservations", "context": "backend/reservations", "image": "constrsw/reservations", "deployment": "reservations", "container": "reservations", "manifest": "infrastructure/dev.cloud/k8s/services/reservations.yaml", "paths": ["backend/reservations", "infrastructure/dev.cloud/k8s/services/reservations.yaml"]},
+              {"name": "resources", "context": "backend/resources", "image": "constrsw/resources", "deployment": "resources", "container": "resources", "manifest": "infrastructure/dev.cloud/k8s/services/resources.yaml", "paths": ["backend/resources", "infrastructure/dev.cloud/k8s/services/resources.yaml"]},
+              {"name": "rooms", "context": "backend/rooms", "image": "constrsw/rooms", "deployment": "rooms", "container": "rooms", "manifest": "infrastructure/dev.cloud/k8s/services/rooms.yaml", "paths": ["backend/rooms", "infrastructure/dev.cloud/k8s/services/rooms.yaml"]},
+              {"name": "students", "context": "backend/students", "image": "constrsw/students", "deployment": "students", "container": "students", "manifest": "infrastructure/dev.cloud/k8s/services/students.yaml", "paths": ["backend/students", "infrastructure/dev.cloud/k8s/services/students.yaml"]},
+              {"name": "keycloak", "context": "infrastructure/dev.local/services/keycloak", "image": "constrsw/keycloak", "deployment": "keycloak", "container": "keycloak", "manifest": "infrastructure/dev.cloud/k8s/services/keycloak.yaml", "paths": ["infrastructure/dev.local/services/keycloak", "infrastructure/dev.cloud/k8s/services/keycloak.yaml"]},
+          ]
+          selected = []
+          first_push = set(before) == {"0"}
+          for service in services:
+              changed = first_push
+              if not changed:
+                  diff = subprocess.check_output(["git", "diff", "--name-only", before, sha, "--", *service["paths"]], text=True)
+                  changed = bool(diff.strip())
+              if changed:
+                  selected.append({key: value for key, value in service.items() if key != "paths"})
+          payload = json.dumps(selected, separators=(",", ":"))
+          frontend_diff = ""
+          if not first_push:
+              frontend_diff = subprocess.check_output(
+                  ["git", "diff", "--name-only", before, sha, "--", "frontend"],
+                  text=True,
+              )
+          frontend = first_push or bool(frontend_diff.strip())
+          path = os.environ["GITHUB_OUTPUT"]
+          with open(path, "a", encoding="utf-8") as handle:
+              handle.write(f"run={'true' if selected else 'false'}\n")
+              handle.write(f"frontend={'true' if frontend else 'false'}\n")
+              handle.write("services<<EOF\n")
+              handle.write(payload + "\n")
+              handle.write("EOF\n")
+          PY
+
+  deploy:
+    needs: changes
+    if: needs.changes.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    environment: dev.cloud
+    timeout-minutes: 45
+    concurrency:
+      group: constrsw-dev-${{ matrix.deployment }}
+      cancel-in-progress: false
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJson(needs.changes.outputs.services) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Conferir variables do GitHub
+        run: |
+          test -n "${{ vars.AWS_REGION }}"
+          test -n "${{ vars.AWS_ACCOUNT_ID }}"
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/constrsw-dev-deploy
+          aws-region: ${{ vars.AWS_REGION }}
+          role-session-name: constrsw-dev-deploy-${{ matrix.deployment }}
+
+      - name: Instalar kubectl
+        run: |
+          curl -fsSL -o /tmp/kubectl "https://dl.k8s.io/release/v1.35.0/bin/linux/amd64/kubectl"
+          sudo install -m 0755 /tmp/kubectl /usr/local/bin/kubectl
+
+      - name: Build e push
+        shell: bash
+        env:
+          AWS_REGION: ${{ vars.AWS_REGION }}
+          CONTEXT: ${{ matrix.context }}
+          IMAGE: ${{ matrix.image }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          account="$(aws sts get-caller-identity --query Account --output text)"
+          registry="${account}.dkr.ecr.${AWS_REGION}.amazonaws.com"
+          aws ecr get-login-password --region "$AWS_REGION" | docker login --username AWS --password-stdin "$registry"
+          docker build \
+            --file "${CONTEXT}/Dockerfile" \
+            --tag "${registry}/${IMAGE}:${SHA}" \
+            --tag "${registry}/${IMAGE}:dev" \
+            "$CONTEXT"
+          docker push "${registry}/${IMAGE}:${SHA}"
+          docker push "${registry}/${IMAGE}:dev"
+          echo "REGISTRY=${registry}" >> "$GITHUB_ENV"
+
+      - name: Rollout
+        shell: bash
+        env:
+          AWS_REGION: ${{ vars.AWS_REGION }}
+          IMAGE: ${{ matrix.image }}
+          DEPLOYMENT: ${{ matrix.deployment }}
+          MANIFEST: ${{ matrix.manifest }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          aws eks update-kubeconfig --name constrsw-dev --region "$AWS_REGION"
+          if kubectl -n constrsw get "deployment/${DEPLOYMENT}-secrets" >/dev/null 2>&1; then
+            kubectl -n constrsw rollout status "deployment/${DEPLOYMENT}-secrets" --timeout=300s
+          fi
+          sed "s#IMAGE_URI#${REGISTRY}/${IMAGE}:${SHA}#g" "$MANIFEST" | kubectl apply -f -
+          kubectl -n constrsw rollout status "deployment/${DEPLOYMENT}" --timeout=600s
+
+  frontend:
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true'
+    runs-on: ubuntu-latest
+    environment: dev.cloud
+    timeout-minutes: 30
+    concurrency:
+      group: constrsw-dev-frontend
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Conferir variables do GitHub
+        run: |
+          test -n "${{ vars.AWS_REGION }}"
+          test -n "${{ vars.AWS_ACCOUNT_ID }}"
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/constrsw-dev-deploy
+          aws-region: ${{ vars.AWS_REGION }}
+          role-session-name: constrsw-dev-frontend
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Build
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Publicar no S3 e invalidar o CloudFront
+        shell: bash
+        env:
+          AWS_REGION: ${{ vars.AWS_REGION }}
+        run: |
+          set -euo pipefail
+          account="$(aws sts get-caller-identity --query Account --output text)"
+          bucket="constrsw-dev-spa-${account}"
+          dist="frontend/dist/closed-cras/browser"
+          test -f "${dist}/index.html"
+          aws s3 sync "$dist" "s3://${bucket}" \
+            --region "$AWS_REGION" \
+            --delete \
+            --exclude "index.html" \
+            --cache-control "public,max-age=31536000,immutable" \
+            --sse aws:kms \
+            --sse-kms-key-id "alias/constrsw-dev"
+          aws s3 cp "${dist}/index.html" "s3://${bucket}/index.html" \
+            --region "$AWS_REGION" \
+            --cache-control "no-cache" \
+            --content-type "text/html; charset=utf-8" \
+            --sse aws:kms \
+            --sse-kms-key-id "alias/constrsw-dev"
+          distribution_id="$(aws cloudfront list-distributions \
+            --query "DistributionList.Items[?Comment=='constrsw dev.cloud'].Id | [0]" \
+            --output text)"
+          if [ -z "$distribution_id" ] || [ "$distribution_id" = "None" ]; then
+            echo "Distribuicao CloudFront constrsw dev.cloud nao encontrada."
+            exit 1
+          fi
+          aws cloudfront create-invalidation \
+            --distribution-id "$distribution_id" \
+            --paths "/*"

@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: constrsw-runtime
+  namespace: constrsw
+data:
+  AURORA_HOST: ${AURORA_HOST}
+  AURORA_PORT: "5432"
+  DOCDB_HOST: ${DOCDB_HOST}
+  DOCDB_PORT: "27017"
+  CLOUDFRONT_DOMAIN: ${CLOUDFRONT_DOMAIN}
+  JWT_AUDIENCE: oauth
+  KEYCLOAK_URL: http://keycloak:8080
+  KEYCLOAK_REALM: constrsw
+  KEYCLOAK_ISSUER: http://keycloak:8080/realms/constrsw
+  KEYCLOAK_CLIENT_ID: oauth
+  KEYCLOAK_ADMIN_CLIENT_ID: oauth-admin

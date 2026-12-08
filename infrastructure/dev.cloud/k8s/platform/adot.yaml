@@ -1,0 +1,111 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: adot-collector
+  namespace: observability
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: adot-config
+  namespace: observability
+data:
+  config.yaml: |
+    extensions:
+      sigv4auth:
+        region: ${AWS_REGION}
+        service: aps
+    receivers:
+      otlp:
+        protocols:
+          grpc:
+            endpoint: 0.0.0.0:4317
+          http:
+            endpoint: 0.0.0.0:4318
+    processors:
+      batch: {}
+    exporters:
+      awsxray:
+        region: ${AWS_REGION}
+      prometheusremotewrite:
+        endpoint: ${AMP_REMOTE_WRITE_URL}
+        auth:
+          authenticator: sigv4auth
+      awscloudwatchlogs:
+        region: ${AWS_REGION}
+        log_group_name: /constrsw/dev/apps
+        log_stream_name: adot
+    service:
+      extensions: [sigv4auth]
+      pipelines:
+        traces:
+          receivers: [otlp]
+          processors: [batch]
+          exporters: [awsxray]
+        metrics:
+          receivers: [otlp]
+          processors: [batch]
+          exporters: [prometheusremotewrite]
+        logs:
+          receivers: [otlp]
+          processors: [batch]
+          exporters: [awscloudwatchlogs]
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: adot-collector
+  namespace: observability
+  labels:
+    app.kubernetes.io/name: adot-collector
+    app.kubernetes.io/part-of: constrsw
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: adot-collector
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: adot-collector
+        app.kubernetes.io/part-of: constrsw
+    spec:
+      serviceAccountName: adot-collector
+      containers:
+        - name: adot-collector
+          image: public.ecr.aws/aws-observability/aws-otel-collector:v0.43.3
+          args: ["--config=/conf/config.yaml"]
+          ports:
+            - name: otlp-grpc
+              containerPort: 4317
+            - name: otlp-http
+              containerPort: 4318
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 200m
+              memory: 256Mi
+          volumeMounts:
+            - name: config
+              mountPath: /conf
+      volumes:
+        - name: config
+          configMap:
+            name: adot-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: otel-collector
+  namespace: observability
+spec:
+  selector:
+    app.kubernetes.io/name: adot-collector
+  ports:
+    - name: otlp-grpc
+      port: 4317
+      targetPort: otlp-grpc
+    - name: otlp-http
+      port: 4318
+      targetPort: otlp-http

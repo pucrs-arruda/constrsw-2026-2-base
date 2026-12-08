@@ -1,0 +1,14 @@
+apiVersion: eks.amazonaws.com/v1
+kind: NodeClass
+metadata:
+  name: dev
+spec:
+  role: ${NODE_ROLE_NAME}
+  subnetSelectorTerms:
+    - tags:
+        constrsw.dev/node-subnet: "dev"
+  securityGroupSelectorTerms:
+    - tags:
+        constrsw.dev/cluster-sg: "dev"
+  ephemeralStorage:
+    size: "80Gi"

@@ -1,0 +1,3 @@
+aws_region        = "us-east-2"
+github_repository = "pucrs-arruda/constrsw-2026-2-base"
+github_environment = "dev.cloud"
